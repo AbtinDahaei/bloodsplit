@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-31T13:33:56+00:00",
+  "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+  "logical_cpus": 16,
+  "governor": "powersave",
+  "kernel": "7.0.0-56-generic",
+  "python": "3.14.4",
+  "blood": "0.0.28",
+  "packages": {
+    "bloodsplit": "0.1.0",
+    "langchain": "1.2.0",
+    "chonkie": "2.0.0",
+    "semantic-text-splitter": "0.33.6"
+  },
+  "load_average_at_start": [
+    1.0703125,
+    0.75537109375,
+    0.64794921875
+  ],
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "corpus_bytes": {
+    "english": 711295,
+    "markdown": 1221642,
+    "code": 1168062,
+    "persian": 1019557
+  }
+}

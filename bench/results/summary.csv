@@ -1,0 +1,62 @@
+metric,corpus,library,median,q1,q3,min,max,unit,runs
+call: bare C call into the library,,bloodsplit,128.8,128.1,129.5,126.8,130,ns,15
+"call: split_text, 0 characters",,bloodsplit,2975,2958,2982,2939,3014,ns,15
+"call: split_text, 0 characters",,langchain,1769,1727,1796,1716,1851,ns,15
+"call: split_text, 100 characters",,bloodsplit,4148,4134,4169,4090,4213,ns,15
+"call: split_text, 100 characters",,langchain,2574,2563,2581,2533,2625,ns,15
+"call: split_text, 1000 characters",,bloodsplit,8871,8836,8971,8699,9032,ns,15
+"call: split_text, 1000 characters",,langchain,5440,5387,5496,5345,5600,ns,15
+"call: split_text, 10000 characters",,bloodsplit,6.309e+04,6.282e+04,6.408e+04,6.249e+04,6.714e+04,ns,15
+"call: split_text, 10000 characters",,langchain,4.153e+04,4.128e+04,4.239e+04,4.105e+04,4.42e+04,ns,15
+import time,,bloodsplit,1.169,1.155,1.195,1.137,1.242,ms,10
+import time,,langchain,417.1,414.7,423,411.8,428.8,ms,10
+import time,,chonkie,0.7386,0.7361,0.7792,0.724,0.9193,ms,10
+import time,,semantic-text-splitter,0.956,0.9396,0.9807,0.9321,0.9975,ms,10
+peak memory added by split,code,bloodsplit,7.32,7.187,7.474,7.027,7.523,MiB,10
+peak memory added by split,code,langchain,2.801,2.797,2.816,2.785,2.832,MiB,10
+peak memory added by split,code,chonkie,1.781,1.781,1.781,1.781,1.781,MiB,10
+peak memory added by split,code,semantic-text-splitter,1.402,1.402,1.402,1.402,1.402,MiB,10
+peak memory added by split,english,bloodsplit,4.396,4.321,4.442,4.117,4.48,MiB,10
+peak memory added by split,english,langchain,2.281,2.258,2.289,2.258,2.312,MiB,10
+peak memory added by split,english,chonkie,1.66,1.66,1.664,1.66,1.664,MiB,10
+peak memory added by split,english,semantic-text-splitter,2.027,2.027,2.027,2.027,2.027,MiB,10
+peak memory added by split,markdown,bloodsplit,8.217,8.05,8.229,7.953,8.238,MiB,10
+peak memory added by split,markdown,langchain,5.291,5.277,5.309,5.273,5.324,MiB,10
+peak memory added by split,markdown,chonkie,2.734,2.734,2.734,2.734,2.734,MiB,10
+peak memory added by split,markdown,semantic-text-splitter,3.762,3.762,3.762,3.762,3.762,MiB,10
+peak memory added by split,persian,bloodsplit,7.234,7.117,7.363,7.059,7.363,MiB,10
+peak memory added by split,persian,langchain,2.227,2.227,2.246,2.227,2.246,MiB,10
+peak memory added by split,persian,chonkie,2.211,2.211,2.211,2.211,2.211,MiB,10
+peak memory added by split,persian,semantic-text-splitter,2.293,2.293,2.293,2.293,2.293,MiB,10
+peak memory of process,code,bloodsplit,27.82,27.63,28,27.39,28.01,MiB,10
+peak memory of process,code,langchain,56.98,56.83,57.03,56.81,57.06,MiB,10
+peak memory of process,code,chonkie,24.47,24.44,24.5,24.42,24.58,MiB,10
+peak memory of process,code,semantic-text-splitter,26.99,26.95,27.01,26.9,27.02,MiB,10
+peak memory of process,english,bloodsplit,25.11,25.03,25.17,24.83,25.2,MiB,10
+peak memory of process,english,langchain,56.69,56.62,56.72,56.6,56.73,MiB,10
+peak memory of process,english,chonkie,24.6,24.53,24.61,24.48,24.64,MiB,10
+peak memory of process,english,semantic-text-splitter,27.82,27.8,27.87,27.75,27.95,MiB,10
+peak memory of process,markdown,bloodsplit,32.21,32.01,32.3,31.91,32.36,MiB,10
+peak memory of process,markdown,langchain,63.02,62.97,63.05,62.91,63.11,MiB,10
+peak memory of process,markdown,chonkie,28.98,28.91,29.02,28.85,29.07,MiB,10
+peak memory of process,markdown,semantic-text-splitter,32.86,32.78,32.89,32.71,32.89,MiB,10
+peak memory of process,persian,bloodsplit,27.66,27.55,27.82,27.51,27.89,MiB,10
+peak memory of process,persian,langchain,56.35,56.25,56.42,56.23,56.45,MiB,10
+peak memory of process,persian,chonkie,24.9,24.85,24.93,24.82,24.97,MiB,10
+peak memory of process,persian,semantic-text-splitter,27.8,27.75,27.83,27.69,27.86,MiB,10
+throughput,code,bloodsplit,175.2,172.3,177.7,143.8,180.2,MB/s,15
+throughput,code,langchain,218.8,216.8,221.7,191.1,222.7,MB/s,15
+throughput,code,chonkie,879.8,870.4,884.7,839.3,895.2,MB/s,15
+throughput,code,semantic-text-splitter,324.4,322.5,325.6,319.2,328.4,MB/s,15
+throughput,english,bloodsplit,147.9,147.2,148.7,129.6,149.8,MB/s,15
+throughput,english,langchain,229.6,226.7,231.5,214.6,236.2,MB/s,15
+throughput,english,chonkie,1234,1209,1284,979.3,1297,MB/s,15
+throughput,english,semantic-text-splitter,351.5,324.6,353.6,293.6,359.8,MB/s,15
+throughput,markdown,bloodsplit,148.5,146.7,152.6,144.9,155.2,MB/s,15
+throughput,markdown,langchain,251.2,243.4,256.5,226.5,261.9,MB/s,15
+throughput,markdown,chonkie,1158,1154,1169,1143,1173,MB/s,15
+throughput,markdown,semantic-text-splitter,310.6,308.6,313.1,293.4,339.5,MB/s,15
+throughput,persian,bloodsplit,75.8,73.57,78.18,70.49,78.61,MB/s,15
+throughput,persian,langchain,24.85,24.72,25,23.97,25.16,MB/s,15
+throughput,persian,chonkie,1873,1866,1897,1829,1902,MB/s,15
+throughput,persian,semantic-text-splitter,191.9,190.2,196.5,167.3,199.1,MB/s,15

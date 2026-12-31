@@ -1,0 +1,17 @@
+library,corpus,chunks,mean_length
+bloodsplit,code,1616,782
+langchain,code,1616,782
+chonkie,code,1199,974
+semantic-text-splitter,code,1600,787
+bloodsplit,english,992,758
+langchain,english,992,758
+chonkie,english,728,967
+semantic-text-splitter,english,1011,743
+bloodsplit,markdown,1618,820
+langchain,markdown,1618,820
+chonkie,markdown,1262,961
+semantic-text-splitter,markdown,1628,812
+bloodsplit,persian,813,777
+langchain,persian,813,777
+chonkie,persian,816,691
+semantic-text-splitter,persian,818,736
