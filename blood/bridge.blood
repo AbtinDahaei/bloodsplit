@@ -1,0 +1,34 @@
+namespace bloodsplit
+
+/// Milestone 1 spike: a string in, a list of strings out.
+pub fn split_lines(text: str) -> Vec<str> {
+    text.split("\n")
+}
+
+/// Writes `parts` to `out` as `count, (len, bytes)*`, all integers u32 little-endian.
+/// Returns the size needed. Nothing is written when `out` is too small.
+pub fn encode(parts: Vec<str>, mut out: [u8]) -> u64 {
+    let buf = std.bytes.Bytes.new()
+    buf.push_u32_le(parts.len().to_u32())
+    for p in parts {
+        buf.push_u32_le(p.len().to_u32())
+        buf.push_str(p)
+    }
+    let need = buf.len()
+    if need <= out.len() {
+        let src = buf.view_of()
+        for i in 0..need { out[i] = src[i] }
+    }
+    need
+}
+
+/// C ABI entry point. Returns the size needed (always at least 4), 0 after a trap,
+/// or `std.u64.MAX` when `input` is not UTF-8.
+@export("bloodsplit_split_lines")
+pub fn split_lines_c(input: [u8], mut out: [u8]) -> u64 {
+    let text = try std.text.from_utf8_slice(input)
+    match text {
+        .Ok(s) => encode(split_lines(s), mut out),
+        .Err(_) => std.u64.MAX,
+    }
+}

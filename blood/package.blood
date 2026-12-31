@@ -1,0 +1,5 @@
+Package {
+    name: "bloodsplit"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["bloodsplit_split_lines"] }
+}
