@@ -1,0 +1,57 @@
+/// The C ABI that Python calls. Strings cross as UTF-8 byte slices.
+namespace bloodsplit
+
+/// Return codes. Any value from 4 up to these is a size in bytes, and 0 means Blood trapped.
+const NOT_UTF8: u64 = 18_446_744_073_709_551_615
+const BAD_OPTIONS: u64 = 18_446_744_073_709_551_614
+
+/// Writes `parts` to `out` as `count, (len, bytes)*`, all integers u32 little-endian.
+/// Returns the size needed. Nothing is written when `out` is too small.
+pub fn encode(parts: [str], mut out: [u8]) -> u64 {
+    let buf = std.bytes.Bytes.new()
+    buf.push_u32_le(parts.len().to_u32())
+    for i in 0..parts.len() {
+        buf.push_u32_le(parts[i].len().to_u32())
+        buf.push_str(parts[i])
+    }
+    let need = buf.len()
+    if need <= out.len() {
+        let src = buf.view_of()
+        for i in 0..need { out[i] = src[i] }
+    }
+    need
+}
+
+/// `separators` holds the separators back to back, and `lengths` their sizes in bytes.
+/// `keep` is 0 to drop separators, 1 to keep them at the start and 2 at the end.
+@export("bloodsplit_split_text")
+pub fn split_text_c(
+    text: [u8],
+    separators: [u8],
+    lengths: [u64],
+    chunk_size: u64,
+    chunk_overlap: u64,
+    keep: u32,
+    strip: u32,
+    mut out: [u8],
+) -> u64 {
+    let .Ok(input) = try std.text.from_utf8_slice(text) else { return NOT_UTF8 }
+    let list: Vec<str> = []
+    let at: u64 = 0
+    for i in 0..lengths.len() {
+        let end = at + lengths[i]
+        let .Ok(separator) = try std.text.from_utf8_slice(separators[at..end]) else { return NOT_UTF8 }
+        list.push(separator.clone())
+        at = end
+    }
+    let options = Options {
+        chunk_size: chunk_size,
+        chunk_overlap: chunk_overlap,
+        keep: if keep == 0 { Keep.Drop } else if keep == 2 { Keep.End } else { Keep.Start },
+        strip: strip != 0,
+    }
+    match try split_text(input, list, options) {
+        .Ok(chunks) => encode(chunks, mut out),
+        .Err(_) => BAD_OPTIONS,
+    }
+}

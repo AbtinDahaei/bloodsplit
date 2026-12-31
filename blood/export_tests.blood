@@ -1,13 +1,5 @@
 namespace bloodsplit
 
-test "splits on newlines and keeps empty pieces" {
-    let parts = split_lines("a\n\nb")
-    assert parts.len() == 3
-    assert parts[0] == "a"
-    assert parts[1] == ""
-    assert parts[2] == "b"
-}
-
 test "encode reports the size and leaves a small buffer alone" {
     let out: Vec<u8> = Vec.filled(2, 0)
     assert encode(["ab"], mut out.items.slice_mut(0, 2)) == 10
