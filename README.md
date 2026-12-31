@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="bloodsplit: LangChain's recursive text splitter, written in Blood" width="100%">
+  <img src="https://raw.githubusercontent.com/AbtinDahaei/bloodsplit/main/docs/assets/banner.svg" alt="bloodsplit: LangChain's recursive text splitter, written in Blood" width="100%">
 </p>
 
 <p align="center">
@@ -8,15 +8,15 @@
   <img src="https://img.shields.io/badge/Blood-0.0.28-8f0710" alt="Blood 0.0.28">
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.14-8f0710" alt="Tested on Python 3.11 and 3.14">
   <img src="https://img.shields.io/badge/platform-Linux%20x86--64-3a0a10" alt="Linux x86-64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a0a10" alt="MIT licence"></a>
+  <a href="https://github.com/AbtinDahaei/bloodsplit/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a0a10" alt="MIT licence"></a>
 </p>
 
 <p align="center">
-  <a href="#-quickstart">Quickstart</a> ·
-  <a href="#-install">Install</a> ·
-  <a href="#-benchmarks">Benchmarks</a> ·
-  <a href="#-limitations">Limitations</a> ·
-  <a href="docs/blog-draft.md">The story</a>
+  <a href="https://github.com/AbtinDahaei/bloodsplit#-quickstart">Quickstart</a> ·
+  <a href="https://github.com/AbtinDahaei/bloodsplit#-install">Install</a> ·
+  <a href="https://github.com/AbtinDahaei/bloodsplit#-benchmarks">Benchmarks</a> ·
+  <a href="https://github.com/AbtinDahaei/bloodsplit#-limitations">Limitations</a> ·
+  <a href="https://github.com/AbtinDahaei/bloodsplit/blob/main/docs/blog-draft.md">The story</a>
 </p>
 
 ---
@@ -34,13 +34,12 @@ to get them: [fast-text-splitter](https://github.com/aarav-agarwal331/fast-text-
 in C++, gave the same chunks and was 1.6 to 3.5 times faster than bloodsplit on three of our four
 texts (level on source code). It also covers more of LangChain's API and more platforms.
 
-> [!IMPORTANT]
-> bloodsplit is **slower** than LangChain on very short texts and adds **more** memory while
-> splitting. See [the benchmarks](#-benchmarks).
+> **Important:** bloodsplit is **slower** than LangChain on very short texts and adds **more** memory while
+> splitting. See [the benchmarks](https://github.com/AbtinDahaei/bloodsplit#-benchmarks).
 
 ## 🩸 Quickstart
 
-After [building the wheel](#-install):
+After [installing](https://github.com/AbtinDahaei/bloodsplit#-install):
 
 ```python
 from bloodsplit import RecursiveCharacterTextSplitter  # was: from langchain_text_splitters import ...
@@ -52,10 +51,16 @@ print(splitter.split_text("Hello world, this is a test."))
 
 ## 📦 Install
 
-There is no package on PyPI yet. You build the wheel from this repository.
+```bash
+pip install bloodsplit
+```
 
-You need Linux on x86-64 with AVX2 and glibc 2.34 or newer (Ubuntu 22.04, Debian 12, RHEL 9),
-and Clang 16 or newer. These commands are for Ubuntu 24.04:
+You need Linux on x86-64 with AVX2, glibc 2.34 or newer (Ubuntu 22.04, Debian 12, RHEL 9) and
+Python 3.11 or newer. There is no package for other systems.
+
+### Build from source
+
+This also needs Clang 16 or newer. These commands are for Ubuntu 24.04:
 
 ```bash
 sudo apt-get update
@@ -129,7 +134,7 @@ build/check-venv/bin/python scripts/make_cases.py --check
 
 ## 📊 Benchmarks
 
-![Throughput of bloodsplit, LangChain, chonkie and semantic-text-splitter](bench/results/throughput.svg)
+![Throughput of bloodsplit, LangChain, chonkie and semantic-text-splitter](https://raw.githubusercontent.com/AbtinDahaei/bloodsplit/main/bench/results/throughput.svg)
 
 Median of 15 runs after 3 warm-up runs, `chunk_size=1000`, `chunk_overlap=200`, in MB/s:
 
@@ -160,8 +165,8 @@ bare call from Python into the bloodsplit library costs about 0.13 µs.
 These were measured on one laptop (AMD Ryzen 9 5900HX, `powersave` governor, Linux 7.0, Python
 3.14.4) with LangChain 1.2.0, chonkie 2.0.0 and semantic-text-splitter 0.33.6, with no network
 access. Separate full runs have differed by 15%, so do not read much into small gaps. Every
-sample is in [`raw.csv`](bench/results/raw.csv), with the spread in
-[`summary.csv`](bench/results/summary.csv).
+sample is in [`raw.csv`](https://github.com/AbtinDahaei/bloodsplit/blob/main/bench/results/raw.csv), with the spread in
+[`summary.csv`](https://github.com/AbtinDahaei/bloodsplit/blob/main/bench/results/summary.csv).
 
 ### Rerun it
 
@@ -184,7 +189,7 @@ It installs the other libraries from PyPI at pinned hashes, downloads four texts
 - Parity is with `langchain-text-splitters` 1.2.0. A later LangChain may behave differently.
 - Blood is pre-alpha and changes without backward compatibility, so this builds with 0.0.28 only.
 - Blood 0.0.28 links libraries so that they need glibc 2.36.
-  [`scripts/clang-glibc234.sh`](scripts/clang-glibc234.sh) turns that option off to get 2.34.
+  [`scripts/clang-glibc234.sh`](https://github.com/AbtinDahaei/bloodsplit/blob/main/scripts/clang-glibc234.sh) turns that option off to get 2.34.
 
 ## 🗂️ Layout
 
@@ -199,8 +204,8 @@ It installs the other libraries from PyPI at pinned hashes, downloads four texts
 ## 🙏 Credit and licence
 
 The algorithm and its behaviour are [LangChain's](https://github.com/langchain-ai/langchain)
-(`langchain-text-splitters`, MIT, Copyright (c) LangChain, Inc.; see [NOTICE](NOTICE)).
-bloodsplit is not affiliated with LangChain or Anomaly. MIT licence, see [LICENSE](LICENSE).
+(`langchain-text-splitters`, MIT, Copyright (c) LangChain, Inc.; see [NOTICE](https://github.com/AbtinDahaei/bloodsplit/blob/main/NOTICE)).
+bloodsplit is not affiliated with LangChain or Anomaly. MIT licence, see [LICENSE](https://github.com/AbtinDahaei/bloodsplit/blob/main/LICENSE).
 
 The benchmark texts are downloaded, not included: *Pride and Prejudice* (public domain, Project
 Gutenberg), *The Rust Programming Language* (MIT or Apache-2.0), modules of CPython 3.14.4

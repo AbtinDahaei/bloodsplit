@@ -4,12 +4,21 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bloodsplit"
-version = "0.1.0"
+version = "0.1.1"
 description = "LangChain's RecursiveCharacterTextSplitter, implemented in Blood"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
+keywords = ["langchain", "text-splitter", "chunking", "rag", "llm", "blood"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing",
+]
+urls = { Repository = "https://github.com/AbtinDahaei/bloodsplit", Changelog = "https://github.com/AbtinDahaei/bloodsplit/blob/main/CHANGELOG.md", Issues = "https://github.com/AbtinDahaei/bloodsplit/issues" }
 dependencies = []
 
 [tool.hatch.build.targets.wheel]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-31)
+
+The first release on PyPI. The code is the same as 0.1.0. Only the package page changed: its
+links and images work there, and the README says how to install with `pip`.
+
 ## 0.1.0 (2026-12-31)
 
 First release.
