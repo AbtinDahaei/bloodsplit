@@ -4,15 +4,15 @@
  .title { font-size: 15px; font-weight: 600; fill: #0b0b0b }
  .group { font-weight: 600; fill: #0b0b0b }
  .surface { fill: #fcfcfb }
- .ours { fill: #2a78d6 }
- .other { fill: #a3a29d }
+ .ours { fill: #b3121b }
+ .other { fill: #b5aaaa }
  .spread { stroke: #0b0b0b; stroke-width: 1.5 }
  @media (prefers-color-scheme: dark) {
   text { fill: #c3c2b7 }
   .title, .group { fill: #ffffff }
   .surface { fill: #1a1a19 }
-  .ours { fill: #3987e5 }
-  .other { fill: #6f6e69 }
+  .ours { fill: #ff4a53 }
+  .other { fill: #6e6263 }
   .spread { stroke: #ffffff }
  }
 </style>

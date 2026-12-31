@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" role="img" aria-label="bloodsplit: LangChain's recursive text splitter, written in Blood">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14070a"/>
+      <stop offset="1" stop-color="#3a0a10"/>
+    </linearGradient>
+    <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff3b45"/>
+      <stop offset="1" stop-color="#8f0710"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="960" height="260" rx="16"/></clipPath>
+    <path id="drop" d="M0 -82C22 -44 56 -8 56 28a56 56 0 0 1 -112 0C-56 -8 -22 -44 0 -82Z"/>
+    <clipPath id="upper"><path d="M-80 -100H80V2L-80 34Z"/></clipPath>
+    <clipPath id="lower"><path d="M-80 34L80 2V100H-80Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="960" height="260" fill="url(#bg)"/>
+    <!-- drips along the top edge -->
+    <path fill="#8f0710" d="M0 0H960V14H905c-6 0-7 8-7 22a8 8 0 0 1-16 0c0-14-1-22-9-22H742c-7 0-8 14-8 42a9 9 0 0 1-18 0c0-28-1-42-10-42H519c-5 0-6 5-6 12a6 6 0 0 1-12 0c0-7-1-12-7-12H268c-7 0-8 10-8 28a8 8 0 0 1-16 0c0-18-1-28-9-28H74c-6 0-7 6-7 16a7 7 0 0 1-14 0c0-10-1-16-7-16H0Z"/>
+  </g>
+  <!-- a drop, cut into two chunks -->
+  <g transform="translate(130 140)">
+    <g transform="translate(-5 -7)"><use href="#drop" fill="url(#blood)" clip-path="url(#upper)"/></g>
+    <g transform="translate(5 7)"><use href="#drop" fill="url(#blood)" clip-path="url(#lower)"/></g>
+    <path d="M-78 34L78 2" stroke="#ffd7d9" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, sans-serif">
+    <text x="240" y="138" font-size="76" font-weight="800" letter-spacing="-2" fill="#ffffff">blood<tspan fill="#ff3b45">split</tspan></text>
+    <text x="244" y="180" font-size="23" fill="#f2cfd1">LangChain’s recursive text splitter, written in Blood.</text>
+    <text x="244" y="214" font-size="17" fill="#c98f94">Same chunks. Change one import.</text>
+  </g>
+</svg>

@@ -1,14 +1,40 @@
-# bloodsplit
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="bloodsplit: LangChain's recursive text splitter, written in Blood" width="100%">
+</p>
 
-LangChain's `RecursiveCharacterTextSplitter`, rewritten in [Blood](https://github.com/anomalyco/blood):
-the same chunks on all 6,077 test cases, at 1.6 to 8.6 times the speed on four texts of about 1 MB.
-It is slower than LangChain on very short texts and uses more memory while splitting.
+<p align="center">
+  <a href="https://github.com/AbtinDahaei/bloodsplit/actions/workflows/ci.yml"><img src="https://github.com/AbtinDahaei/bloodsplit/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/parity-6%2C077%20%2F%206%2C077-b3121b" alt="Parity: 6,077 of 6,077 cases">
+  <img src="https://img.shields.io/badge/Blood-0.0.28-8f0710" alt="Blood 0.0.28">
+  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.14-8f0710" alt="Tested on Python 3.11 and 3.14">
+  <img src="https://img.shields.io/badge/platform-Linux%20x86--64-3a0a10" alt="Linux x86-64">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a0a10" alt="MIT licence"></a>
+</p>
 
-![Throughput of bloodsplit, LangChain, chonkie and semantic-text-splitter](bench/results/throughput.svg)
+<p align="center">
+  <a href="#-quickstart">Quickstart</a> ·
+  <a href="#-install">Install</a> ·
+  <a href="#-benchmarks">Benchmarks</a> ·
+  <a href="#-limitations">Limitations</a> ·
+  <a href="docs/blog-draft.md">The story</a>
+</p>
 
-## 30-second quickstart
+---
 
-After [building the wheel](#install):
+`bloodsplit` is LangChain's `RecursiveCharacterTextSplitter` rewritten in
+[Blood](https://github.com/anomalyco/blood) and called from Python.
+
+| 🩸 Same output | ⚡ Faster on real documents | 🔁 Drop-in |
+|---|---|---|
+| Identical chunks to LangChain on all 6,077 test cases | 1.6 to 8.6 times the speed on four texts of about 1 MB | Same constructor and `split_text`; no Python dependencies |
+
+> [!IMPORTANT]
+> It is **slower** than LangChain on very short texts and uses **more** memory while splitting.
+> See [the benchmarks](#-benchmarks).
+
+## 🩸 Quickstart
+
+After [building the wheel](#-install):
 
 ```python
 from bloodsplit import RecursiveCharacterTextSplitter  # was: from langchain_text_splitters import ...
@@ -18,9 +44,7 @@ print(splitter.split_text("Hello world, this is a test."))
 # ['Hello world,', 'this is a', 'a test.']
 ```
 
-The library has no Python dependencies.
-
-## Install
+## 📦 Install
 
 There is no package on PyPI yet. You build the wheel from this repository.
 
@@ -68,7 +92,7 @@ sh scripts/wheel.sh
 The wheel is now in `dist/`. Install it into your project's environment with
 `pip install /path/to/bloodsplit/dist/*.whl`.
 
-## Check parity
+## ✅ Parity
 
 This builds the wheel, installs it into a new environment, runs the Python tests, then compares
 all 6,077 cases with what LangChain returned for them:
@@ -90,18 +114,9 @@ seed. To confirm that LangChain still produces that file byte for byte:
 build/check-venv/bin/python scripts/make_cases.py --check
 ```
 
-## Rerun the benchmark
+## 📊 Benchmarks
 
-On an idle machine, in a few minutes:
-
-```bash
-sh scripts/bench.sh
-```
-
-It downloads four texts from pinned commits, checks their SHA-256, and overwrites
-`bench/results/`. Your numbers will differ with your hardware.
-
-## Results
+![Throughput of bloodsplit, LangChain, chonkie and semantic-text-splitter](bench/results/throughput.svg)
 
 Median of 15 runs after 3 warm-up runs, `chunk_size=1000`, `chunk_overlap=200`, in MB/s:
 
@@ -132,7 +147,18 @@ These were measured on one laptop (AMD Ryzen 9 5900HX, `powersave` governor, Lin
 runs have differed by 15%, so do not read much into small gaps. Every sample is in
 [`raw.csv`](bench/results/raw.csv), with the spread in [`summary.csv`](bench/results/summary.csv).
 
-## Limitations
+### Rerun it
+
+On an idle machine, in a few minutes:
+
+```bash
+sh scripts/bench.sh
+```
+
+It downloads four texts from pinned commits, checks their SHA-256, and overwrites
+`bench/results/`. Your numbers will differ with your hardware.
+
+## ⚠️ Limitations
 
 - Only `split_text`. No `Document` methods, `from_language`, or token-based length.
 - Regex separators, a custom `length_function` and fractional sizes raise `NotImplementedError`.
@@ -144,7 +170,7 @@ runs have differed by 15%, so do not read much into small gaps. Every sample is 
 - Blood 0.0.28 links libraries so that they need glibc 2.36.
   [`scripts/clang-glibc234.sh`](scripts/clang-glibc234.sh) turns that option off to get 2.34.
 
-## Layout
+## 🗂️ Layout
 
 | Path | What is there |
 |---|---|
@@ -154,7 +180,7 @@ runs have differed by 15%, so do not read much into small gaps. Every sample is 
 | `tests/`, `scripts/parity.py` | Python tests and parity |
 | `bench/` | The benchmark |
 
-## Credit and licence
+## 🙏 Credit and licence
 
 The algorithm and its behaviour are [LangChain's](https://github.com/langchain-ai/langchain)
 (`langchain-text-splitters`, MIT, Copyright (c) LangChain, Inc.; see [NOTICE](NOTICE)).
@@ -163,3 +189,7 @@ bloodsplit is not affiliated with LangChain or Anomaly. MIT licence, see [LICENS
 The benchmark texts are downloaded, not included: *Pride and Prejudice* (public domain, Project
 Gutenberg), *The Rust Programming Language* (MIT or Apache-2.0), modules of CPython 3.14.4
 (PSF licence) and the UD Persian-Seraji treebank (CC BY-SA 4.0).
+
+---
+
+<p align="center"><sub>🩸 Written in Blood.</sub></p>
