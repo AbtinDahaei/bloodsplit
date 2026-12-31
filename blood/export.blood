@@ -5,20 +5,19 @@ namespace bloodsplit
 const NOT_UTF8: u64 = 18_446_744_073_709_551_615
 const BAD_OPTIONS: u64 = 18_446_744_073_709_551_614
 
-/// Writes `parts` to `out` as `count, (len, bytes)*`, all integers u32 little-endian.
-/// Returns the size needed. Nothing is written when `out` is too small.
-pub fn encode(parts: [str], mut out: [u8]) -> u64 {
-    let buf = std.bytes.Bytes.new()
-    buf.push_u32_le(parts.len().to_u32())
-    for i in 0..parts.len() {
-        buf.push_u32_le(parts[i].len().to_u32())
-        buf.push_str(parts[i])
+/// Writes `count, lengths, data`: a u32 count, a u32 length in code points for each chunk,
+/// then the chunks back to back as UTF-8. Integers are little-endian. Returns the size needed.
+/// Nothing is written when `out` is too small.
+pub fn encode(chunks: Chunks, mut out: [u8]) -> u64 {
+    let data = chunks.data.view_of()
+    let header = 4 + 4 * chunks.lengths.len()
+    let need = header + data.len()
+    if need > out.len() { return need }
+    std.bytes.store_u32_le_slice(mut out, 0, chunks.lengths.len().to_u32())
+    for i in 0..chunks.lengths.len() {
+        std.bytes.store_u32_le_slice(mut out, 4 + 4 * i, chunks.lengths[i])
     }
-    let need = buf.len()
-    if need <= out.len() {
-        let src = buf.view_of()
-        for i in 0..need { out[i] = src[i] }
-    }
+    for i in 0..data.len() { out[header + i] = data[i] }
     need
 }
 
@@ -50,7 +49,7 @@ pub fn split_text_c(
         keep: if keep == 0 { Keep.Drop } else if keep == 2 { Keep.End } else { Keep.Start },
         strip: strip != 0,
     }
-    match try split_text(input, list, options) {
+    match try split_chunks(input, list, options) {
         .Ok(chunks) => encode(chunks, mut out),
         .Err(_) => BAD_OPTIONS,
     }

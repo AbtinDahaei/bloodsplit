@@ -9,54 +9,90 @@ priv fn same(got: [str], want: [str]) -> bool {
     true
 }
 
+/// The pieces `split_with_separator` marks in `text`, as strings.
+priv fn pieces_of(text: str, separator: str, keep: Keep) -> Vec<str> {
+    let bytes: [u8] = text
+    let needle: [u8] = separator
+    let spans: Vec<Span> = []
+    split_with_separator(bytes, 0, bytes.len(), needle, keep, mut spans)
+    let out: Vec<str> = []
+    for i in 0..spans.len() { out.push(text[spans[i].start..spans[i].end].clone()) }
+    out
+}
+
+/// Runs `merge_splits` over `pieces`, laid out in one text with `joiner` between them.
+priv fn merged(pieces: [str], joiner: str, options: Options) -> Vec<str> {
+    let text: str = ""
+    let spans: Vec<Span> = []
+    for i in 0..pieces.len() {
+        if i > 0 { text.push(joiner) }
+        let start = text.len()
+        text.push(pieces[i])
+        spans.push(Span { start: start, end: text.len(), chars: std.text.char_count(pieces[i]) })
+    }
+    let chunks = Chunks { data: std.bytes.Bytes.new(), ends: [], lengths: [] }
+    let bytes: [u8] = text
+    let separator: [u8] = joiner
+    merge_splits(bytes, spans, separator, options, mut chunks)
+    let out: Vec<str> = []
+    let data = chunks.data.view_of()
+    let from: u64 = 0
+    for i in 0..chunks.ends.len() {
+        match try std.text.from_utf8_slice(data[from..chunks.ends[i]]) {
+            .Ok(chunk) => out.push(chunk.clone()),
+            .Err(_) => {},
+        }
+        from = chunks.ends[i]
+    }
+    out
+}
+
 test "split_with_separator places the separator where keep says" {
-    assert same(split_with_separator("a, b, c", ", ", Keep.Drop), ["a", "b", "c"])
-    assert same(split_with_separator("a, b, c", ", ", Keep.Start), ["a", ", b", ", c"])
-    assert same(split_with_separator("a, b, c", ", ", Keep.End), ["a, ", "b, ", "c"])
+    assert same(pieces_of("a, b, c", ", ", Keep.Drop), ["a", "b", "c"])
+    assert same(pieces_of("a, b, c", ", ", Keep.Start), ["a", ", b", ", c"])
+    assert same(pieces_of("a, b, c", ", ", Keep.End), ["a, ", "b, ", "c"])
 }
 
 test "split_with_separator drops empty pieces" {
-    assert same(split_with_separator(", a, ", ", ", Keep.Drop), ["a"])
-    assert same(split_with_separator(", a, ", ", ", Keep.Start), [", a", ", "])
-    assert same(split_with_separator(", a, ", ", ", Keep.End), [", ", "a, "])
+    assert same(pieces_of(", a, ", ", ", Keep.Drop), ["a"])
+    assert same(pieces_of(", a, ", ", ", Keep.Start), [", a", ", "])
+    assert same(pieces_of(", a, ", ", ", Keep.End), [", ", "a, "])
 }
 
 test "split_with_separator matches overlapping separators from the left" {
-    assert same(split_with_separator("aaaaa", "aa", Keep.Drop), ["a"])
-    assert same(split_with_separator("aaaaa", "aa", Keep.Start), ["aa", "aaa"])
-    assert same(split_with_separator("aaaaa", "aa", Keep.End), ["aa", "aa", "a"])
+    assert same(pieces_of("aaaaa", "aa", Keep.Drop), ["a"])
+    assert same(pieces_of("aaaaa", "aa", Keep.Start), ["aa", "aaa"])
+    assert same(pieces_of("aaaaa", "aa", Keep.End), ["aa", "aa", "a"])
 }
 
 test "an empty separator splits into code points" {
-    assert same(split_with_separator("سԲ😀", "", Keep.Drop), ["س", "Բ", "😀"])
-    assert same(split_with_separator("سԲ😀", "", Keep.End), ["س", "Բ", "😀"])
-    assert split_with_separator("", "", Keep.Start).is_empty()
+    assert same(pieces_of("سԲ😀", "", Keep.Drop), ["س", "Բ", "😀"])
+    assert same(pieces_of("سԲ😀", "", Keep.End), ["س", "Բ", "😀"])
+    assert pieces_of("", "", Keep.Start).is_empty()
 }
 
 test "merge_splits fills up to chunk_size inclusive and carries the overlap" {
-    let chunks: Vec<str> = []
-    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 0 }, mut chunks)
-    assert same(chunks, ["aa bb", "cc"])
-    chunks.clear()
-    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 2 }, mut chunks)
-    assert same(chunks, ["aa bb", "bb cc"])
-    chunks.clear()
-    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 4, chunk_overlap: 0 }, mut chunks)
-    assert same(chunks, ["aa", "bb", "cc"])
+    assert same(merged(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 0 }), ["aa bb", "cc"])
+    assert same(merged(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 2 }), ["aa bb", "bb cc"])
+    assert same(merged(["aa", "bb", "cc"], " ", Options { chunk_size: 4, chunk_overlap: 0 }), ["aa", "bb", "cc"])
 }
 
 test "merge_splits strips like Python and drops what becomes empty" {
-    let chunks: Vec<str> = []
-    merge_splits(["  ", "\u{1c}"], "", Options { chunk_size: 9, chunk_overlap: 0 }, mut chunks)
-    assert chunks.is_empty()
-    merge_splits([" a ", "\u{1f}b\u{3000}"], "", Options { chunk_size: 9, chunk_overlap: 0, strip: false }, mut chunks)
-    assert same(chunks, [" a \u{1f}b\u{3000}"])
+    assert merged(["  ", "\u{1c}"], "", Options { chunk_size: 9, chunk_overlap: 0 }).is_empty()
+    let kept = merged([" a ", "\u{1f}b\u{3000}"], "", Options { chunk_size: 9, chunk_overlap: 0, strip: false })
+    assert same(kept, [" a \u{1f}b\u{3000}"])
 }
 
-test "strip_python keeps look-alikes that Python does not treat as spaces" {
-    assert strip_python("\u{1c}\u{85} a b\u{2028}\u{a0}") == "a b"
-    assert strip_python("\u{200b}a\u{feff}") == "\u{200b}a\u{feff}"
-    assert strip_python("\n \t") == ""
+test "stripping keeps look-alikes that Python does not treat as spaces" {
+    let options = Options { chunk_size: 99, chunk_overlap: 0 }
+    assert same(merged(["\u{1c}\u{85} a b\u{2028}\u{a0}"], "", options), ["a b"])
+    assert same(merged(["\u{200b}a\u{feff}"], "", options), ["\u{200b}a\u{feff}"])
+    assert merged(["\n \t"], "", options).is_empty()
+}
+
+test "split_text drops the separators that repeat, and joins with one" {
+    let drop = split_text("a,,b,c", [","], Options { chunk_size: 9, chunk_overlap: 0, keep: Keep.Drop })?
+    assert same(drop, ["a,b,c"])
 }
 
 test "split_text with the default separators" {

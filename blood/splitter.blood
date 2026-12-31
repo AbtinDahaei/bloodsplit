@@ -27,21 +27,54 @@ pub enum BadOptions {
     OverlapTooLarge
 }
 
+/// A piece of the text: a byte range and the number of code points in it.
+@derive(Copy)
+pub struct Span {
+    start: u64
+    end: u64
+    chars: u64
+}
+
+/// The result: every chunk back to back, where each one ends, and its length in code points.
+pub struct Chunks {
+    data: std.bytes.Bytes
+    ends: Vec<u64>
+    lengths: Vec<u32>
+}
+
 pub fn split_text(text: str, separators: [str], options: Options) -> Vec<str> fails { BadOptions } {
+    let chunks = split_chunks(text, separators, options)?
+    let out: Vec<str> = []
+    let data = chunks.data.view_of()
+    let start: u64 = 0
+    for i in 0..chunks.ends.len() {
+        // The chunks are whole pieces of UTF-8 input, so this cannot fail.
+        match try std.text.from_utf8_slice(data[start..chunks.ends[i]]) {
+            .Ok(chunk) => out.push(chunk.clone()),
+            .Err(_) => {},
+        }
+        start = chunks.ends[i]
+    }
+    out
+}
+
+/// `split_text` without building a string per chunk.
+pub fn split_chunks(text: str, separators: [str], options: Options) -> Chunks fails { BadOptions } {
     if options.chunk_size == 0 { fail BadOptions.ZeroChunkSize }
     if options.chunk_overlap > options.chunk_size { fail BadOptions.OverlapTooLarge }
-    let chunks: Vec<str> = []
+    let chunks = Chunks { data: std.bytes.Bytes.with_capacity(text.len()), ends: [], lengths: [] }
+    let bytes: [u8] = text
     if separators.is_empty() {
         let defaults: Vec<str> = ["\n\n", "\n", " ", ""]
-        split_into(text, defaults, options, mut chunks)
+        split_into(bytes, 0, bytes.len(), defaults, options, mut chunks)
     } else {
-        split_into(text, separators, options, mut chunks)
+        split_into(bytes, 0, bytes.len(), separators, options, mut chunks)
     }
     chunks
 }
 
-/// `_split_text`: split on the first separator that occurs, then recurse into long pieces.
-fn split_into(text: str, separators: [str], options: Options, mut chunks: Vec<str>) {
+/// `_split_text` on `text[from..to]`: split on the first separator that occurs, then recurse.
+fn split_into(text: [u8], from: u64, to: u64, separators: [str], options: Options, mut chunks: Chunks) {
     // With no match the last separator is used and nothing is left to recurse with.
     let chosen = separators.len() - 1
     let rest = separators.len()
@@ -50,103 +83,166 @@ fn split_into(text: str, separators: [str], options: Options, mut chunks: Vec<st
             chosen = i
             break
         }
-        if text.contains(separators[i]) {
+        let needle: [u8] = separators[i]
+        if std.bytes.find(text, from, to, needle) < to {
             chosen = i
             rest = i + 1
             break
         }
     }
 
-    let pieces = split_with_separator(text, separators[chosen], options.keep)
-    let joiner = if options.keep == Keep.Drop { separators[chosen].clone() } else { "" }
+    let separator: [u8] = separators[chosen]
+    let pieces: Vec<Span> = []
+    split_with_separator(text, from, to, separator, options.keep, mut pieces)
+    // Kept separators are already inside the pieces, so nothing goes between them.
+    let joiner = if options.keep == Keep.Drop { separator } else { separator[0..0] }
     // pieces[first..i] are the short pieces waiting to be merged.
     let first: u64 = 0
     for i in 0..pieces.len() {
-        if std.text.char_count(pieces[i]) < options.chunk_size { continue }
-        if first < i { merge_splits(pieces[first..i], joiner, options, mut chunks) }
+        if pieces[i].chars < options.chunk_size { continue }
+        if first < i { merge_splits(text, pieces[first..i], joiner, options, mut chunks) }
         if rest == separators.len() {
-            chunks.push(pieces[i].clone())
+            push_chunk(text[pieces[i].start..pieces[i].end], mut chunks)
         } else {
-            split_into(pieces[i], separators[rest..separators.len()], options, mut chunks)
+            split_into(text, pieces[i].start, pieces[i].end, separators[rest..separators.len()], options, mut chunks)
         }
         first = i + 1
     }
-    if first < pieces.len() { merge_splits(pieces[first..pieces.len()], joiner, options, mut chunks) }
+    if first < pieces.len() { merge_splits(text, pieces[first..pieces.len()], joiner, options, mut chunks) }
 }
 
-/// `_split_text_with_regex` for a literal separator. Never returns an empty piece.
-pub fn split_with_separator(text: str, separator: str, keep: Keep) -> Vec<str> {
-    let pieces: Vec<str> = []
+/// `_split_text_with_regex` for a literal separator, on `text[from..to]`. No piece is empty.
+pub fn split_with_separator(text: [u8], from: u64, to: u64, separator: [u8], keep: Keep, mut pieces: Vec<Span>) {
     if separator.is_empty() {
         // One piece per code point.
-        let start: u64 = 0
-        for end in 1..=text.len() {
-            if end == text.len() || text.is_char_boundary(end) {
-                pieces.push(text[start..end].clone())
-                start = end
-            }
+        let start = from
+        while start < to {
+            let end = start + 1
+            while end < to && (text[end] & 0xC0) == 0x80 { end += 1 }
+            pieces.push(Span { start: start, end: end, chars: 1 })
+            start = end
         }
-        return pieces
+        return
     }
-    let parts = text.split(separator)
-    for i in 0..parts.len() {
-        let piece: str = ""
-        if keep == Keep.Start && i > 0 { piece.push(separator) }
-        piece.push(parts[i])
-        if keep == Keep.End && i + 1 < parts.len() { piece.push(separator) }
-        if !piece.is_empty() { pieces.push(move piece) }
+    let start = from
+    let at = from
+    while at < to {
+        let found = std.bytes.find(text, at, to, separator)
+        if found == to { break }
+        at = found + separator.len()
+        if keep == Keep.Start {
+            push_piece(text, start, found, mut pieces)
+            start = found
+        } else if keep == Keep.End {
+            push_piece(text, start, at, mut pieces)
+            start = at
+        } else {
+            push_piece(text, start, found, mut pieces)
+            start = at
+        }
     }
-    pieces
+    push_piece(text, start, to, mut pieces)
+}
+
+fn push_piece(text: [u8], start: u64, end: u64, mut pieces: Vec<Span>) {
+    if start < end { pieces.push(Span { start: start, end: end, chars: count_chars(text[start..end]) }) }
+}
+
+/// Code points in valid UTF-8: every byte that is not a continuation byte starts one.
+fn count_chars(bytes: [u8]) -> u64 {
+    let count: u64 = 0
+    for i in 0..bytes.len() {
+        if (bytes[i] & 0xC0) != 0x80 { count += 1 }
+    }
+    count
 }
 
 /// `_merge_splits`: packs pieces into chunks, carrying up to `chunk_overlap` into the next one.
-pub fn merge_splits(pieces: [str], separator: str, options: Options, mut chunks: Vec<str>) {
-    let lengths: Vec<u64> = []
-    for i in 0..pieces.len() { lengths.push(std.text.char_count(pieces[i])) }
-    let separator_len = std.text.char_count(separator)
-
+pub fn merge_splits(text: [u8], pieces: [Span], joiner: [u8], options: Options, mut chunks: Chunks) {
+    let joiner_len = count_chars(joiner)
     // pieces[start..i] is the chunk being built and `total` is its joined length.
     let start: u64 = 0
     let total: u64 = 0
     for i in 0..pieces.len() {
-        let len = lengths[i]
-        if i > start && total + len + separator_len > options.chunk_size {
-            push_joined(pieces[start..i], separator, options.strip, mut chunks)
+        let len = pieces[i].chars
+        if i > start && total + len + joiner_len > options.chunk_size {
+            push_joined(text, pieces[start..i], joiner, options.strip, mut chunks)
             while total > options.chunk_overlap
-                || (total + len + (if i > start { separator_len } else { 0 }) > options.chunk_size && total > 0) {
-                total -= lengths[start] + (if i - start > 1 { separator_len } else { 0 })
+                || (total + len + (if i > start { joiner_len } else { 0 }) > options.chunk_size && total > 0) {
+                total -= pieces[start].chars + (if i - start > 1 { joiner_len } else { 0 })
                 start += 1
             }
         }
-        total += len + (if i > start { separator_len } else { 0 })
+        total += len + (if i > start { joiner_len } else { 0 })
     }
-    push_joined(pieces[start..pieces.len()], separator, options.strip, mut chunks)
+    push_joined(text, pieces[start..pieces.len()], joiner, options.strip, mut chunks)
 }
 
-/// `_join_docs`: an empty result is dropped.
-fn push_joined(pieces: [str], separator: str, strip: bool, mut chunks: Vec<str>) {
-    let text: str = ""
-    for i in 0..pieces.len() {
-        if i > 0 { text.push(separator) }
-        text.push(pieces[i])
+/// `_join_docs`. When the joined pieces are one run of the text, which is the usual case,
+/// the chunk is copied straight from it.
+fn push_joined(text: [u8], pieces: [Span], joiner: [u8], strip: bool, mut chunks: Chunks) {
+    if pieces.is_empty() { return }
+    let contiguous = for i in 1..pieces.len() {
+        if pieces[i].start != pieces[i - 1].end + joiner.len() { break false }
+    } else {
+        true
     }
-    let joined = if strip { strip_python(text).clone() } else { move text }
-    if !joined.is_empty() { chunks.push(move joined) }
-}
-
-/// Python's `str.strip()`: Unicode White_Space plus the four separators U+001C to U+001F.
-pub fn strip_python(text: str) -> str {
-    let start = text.len()
-    let end: u64 = 0
-    let at: u64 = 0
-    while at < text.len() {
-        let next = std.text.decode_char(text, at)
-        let c: u32 = next.c
-        if !((c >= 28 && c <= 31) || std.text.is_whitespace(next.c)) {
-            if start == text.len() { start = at }
-            end = at + next.len
+    if contiguous {
+        push_stripped(text[pieces[0].start..pieces[pieces.len() - 1].end], strip, mut chunks)
+    } else {
+        // Dropped empty pieces left a gap wider than one separator.
+        let joined = std.bytes.Bytes.new()
+        for i in 0..pieces.len() {
+            if i > 0 { joined.push_bytes(joiner) }
+            joined.push_bytes(text[pieces[i].start..pieces[i].end])
         }
-        at += next.len
+        push_stripped(joined.view_of(), strip, mut chunks)
     }
-    if start == text.len() { "" } else { text[start..end] }
+}
+
+fn push_stripped(chunk: [u8], strip: bool, mut chunks: Chunks) {
+    let start: u64 = 0
+    let end = chunk.len()
+    if strip {
+        while start < end {
+            let width = space_width(chunk, start, end)
+            if width == 0 { break }
+            start += width
+        }
+        while end > start {
+            let last = end - 1
+            while last > start && (chunk[last] & 0xC0) == 0x80 { last -= 1 }
+            if space_width(chunk, last, end) == 0 { break }
+            end = last
+        }
+    }
+    push_chunk(chunk[start..end], mut chunks)
+}
+
+/// An empty chunk is dropped.
+fn push_chunk(chunk: [u8], mut chunks: Chunks) {
+    if chunk.is_empty() { return }
+    chunks.data.push_bytes(chunk)
+    chunks.ends.push(chunks.data.len())
+    chunks.lengths.push(count_chars(chunk).to_u32())
+}
+
+/// The byte width of the code point at `at` if `str.isspace()` is true for it, else 0.
+fn space_width(bytes: [u8], at: u64, end: u64) -> u64 {
+    let lead: u32 = bytes[at].to_u32()
+    if lead < 128 {
+        return if (lead >= 9 && lead <= 13) || (lead >= 28 && lead <= 32) { 1 } else { 0 }
+    }
+    // Every other Python space is two or three bytes long.
+    let width: u64 = if lead < 0xE0 { 2 } else if lead < 0xF0 { 3 } else { return 0 }
+    if at + width > end { return 0 }
+    let second: u32 = bytes[at + 1].to_u32() & 0x3F
+    let c: u32 = if width == 2 {
+        ((lead & 0x1F) << 6) | second
+    } else {
+        ((lead & 0x0F) << 12) | (second << 6) | (bytes[at + 2].to_u32() & 0x3F)
+    }
+    let space = c == 0x85 || c == 0xA0 || c == 0x1680 || (c >= 0x2000 && c <= 0x200A)
+        || c == 0x2028 || c == 0x2029 || c == 0x202F || c == 0x205F || c == 0x3000
+    if space { width } else { 0 }
 }

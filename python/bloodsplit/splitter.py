@@ -2,6 +2,7 @@
 import ctypes
 import struct
 from collections.abc import Callable
+from itertools import accumulate
 from pathlib import Path
 from typing import Literal
 
@@ -92,10 +93,13 @@ def _size(name: str, value: int) -> int:
 
 def _decode(buf: bytes) -> list[str]:
     (count,) = struct.unpack_from("<I", buf, 0)
-    pos, parts = 4, []
-    for _ in range(count):
-        (size,) = struct.unpack_from("<I", buf, pos)
-        pos += 4
-        parts.append(buf[pos:pos + size].decode())
-        pos += size
-    return parts
+    lengths = struct.unpack_from(f"<{count}I", buf, 4)
+    # Decode once, then cut at the code point lengths that Blood counted.
+    text = buf[4 + 4 * count:].decode()
+    ends = accumulate(lengths, initial=0)
+    start = next(ends)
+    chunks = []
+    for end in ends:
+        chunks.append(text[start:end])
+        start = end
+    return chunks

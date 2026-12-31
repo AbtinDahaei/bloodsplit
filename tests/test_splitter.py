@@ -45,6 +45,16 @@ class BoundaryTest(unittest.TestCase):
         splitter = RecursiveCharacterTextSplitter(["|"], chunk_size=1, chunk_overlap=0)
         self.assertEqual(pickle.loads(pickle.dumps(splitter)).split_text("a|b"), splitter.split_text("a|b"))
 
+    def test_strips_exactly_the_code_points_python_strips(self):
+        splitter = RecursiveCharacterTextSplitter(["|"], keep_separator=False)
+        for code in range(0x110000):
+            if 0xD800 <= code <= 0xDFFF:  # surrogates are not text
+                continue
+            c = chr(code)
+            if c != "|":
+                text = f"{c}a{c}"
+                self.assertEqual(splitter.split_text(text), [text.strip()], hex(code))
+
     def test_threads(self):
         splitter = RecursiveCharacterTextSplitter(chunk_size=20, chunk_overlap=5)
         texts = [f"سلام Բարև 👩‍👩‍👧 {i}\n\n" * (i % 30) for i in range(2000)]
