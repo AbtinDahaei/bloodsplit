@@ -1,0 +1,91 @@
+/// Every expected value here was printed by langchain-text-splitters 1.2.0, not worked out by hand.
+namespace bloodsplit
+
+priv fn same(got: [str], want: [str]) -> bool {
+    if got.len() != want.len() { return false }
+    for i in 0..got.len() {
+        if got[i] != want[i] { return false }
+    }
+    true
+}
+
+test "split_with_separator places the separator where keep says" {
+    assert same(split_with_separator("a, b, c", ", ", Keep.Drop), ["a", "b", "c"])
+    assert same(split_with_separator("a, b, c", ", ", Keep.Start), ["a", ", b", ", c"])
+    assert same(split_with_separator("a, b, c", ", ", Keep.End), ["a, ", "b, ", "c"])
+}
+
+test "split_with_separator drops empty pieces" {
+    assert same(split_with_separator(", a, ", ", ", Keep.Drop), ["a"])
+    assert same(split_with_separator(", a, ", ", ", Keep.Start), [", a", ", "])
+    assert same(split_with_separator(", a, ", ", ", Keep.End), [", ", "a, "])
+}
+
+test "split_with_separator matches overlapping separators from the left" {
+    assert same(split_with_separator("aaaaa", "aa", Keep.Drop), ["a"])
+    assert same(split_with_separator("aaaaa", "aa", Keep.Start), ["aa", "aaa"])
+    assert same(split_with_separator("aaaaa", "aa", Keep.End), ["aa", "aa", "a"])
+}
+
+test "an empty separator splits into code points" {
+    assert same(split_with_separator("سԲ😀", "", Keep.Drop), ["س", "Բ", "😀"])
+    assert same(split_with_separator("سԲ😀", "", Keep.End), ["س", "Բ", "😀"])
+    assert split_with_separator("", "", Keep.Start).is_empty()
+}
+
+test "merge_splits fills up to chunk_size inclusive and carries the overlap" {
+    let chunks: Vec<str> = []
+    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 0 }, mut chunks)
+    assert same(chunks, ["aa bb", "cc"])
+    chunks.clear()
+    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 5, chunk_overlap: 2 }, mut chunks)
+    assert same(chunks, ["aa bb", "bb cc"])
+    chunks.clear()
+    merge_splits(["aa", "bb", "cc"], " ", Options { chunk_size: 4, chunk_overlap: 0 }, mut chunks)
+    assert same(chunks, ["aa", "bb", "cc"])
+}
+
+test "merge_splits strips like Python and drops what becomes empty" {
+    let chunks: Vec<str> = []
+    merge_splits(["  ", "\u{1c}"], "", Options { chunk_size: 9, chunk_overlap: 0 }, mut chunks)
+    assert chunks.is_empty()
+    merge_splits([" a ", "\u{1f}b\u{3000}"], "", Options { chunk_size: 9, chunk_overlap: 0, strip: false }, mut chunks)
+    assert same(chunks, [" a \u{1f}b\u{3000}"])
+}
+
+test "strip_python keeps look-alikes that Python does not treat as spaces" {
+    assert strip_python("\u{1c}\u{85} a b\u{2028}\u{a0}") == "a b"
+    assert strip_python("\u{200b}a\u{feff}") == "\u{200b}a\u{feff}"
+    assert strip_python("\n \t") == ""
+}
+
+test "split_text with the default separators" {
+    let text = "Hello world, this is a test.\n\nNew paragraph here."
+    let got = split_text(text, [], Options { chunk_size: 12, chunk_overlap: 4 })?
+    assert same(got, ["Hello world,", "this is a", "a test.", "New", "paragraph", "here."])
+}
+
+test "split_text counts code points, not bytes" {
+    let got = split_text("سلام دنیا Բարև 😀😀😀", [], Options { chunk_size: 4, chunk_overlap: 1 })?
+    assert same(got, ["سلام", "دنی", "یا", "Բար", "րև", "😀😀😀"])
+}
+
+test "split_text leaves a piece that no separator can split" {
+    let got = split_text("abcdefgh ij", [" "], Options { chunk_size: 3, chunk_overlap: 0 })?
+    assert same(got, ["abcdefgh", " ij"])
+    // A piece of exactly chunk_size is not "short": it skips merging, and so skips stripping.
+    assert same(split_text("a b", [], Options { chunk_size: 1, chunk_overlap: 0 })?, ["a", " ", "b"])
+}
+
+test "split_text with keep_separator end and drop" {
+    let end = split_text("x.y.z", ["."], Options { chunk_size: 3, chunk_overlap: 1, keep: Keep.End })?
+    assert same(end, ["x.", "y.z"])
+    let drop = split_text("one two", [], Options { chunk_size: 5, chunk_overlap: 0, keep: Keep.Drop })?
+    assert same(drop, ["one", "two"])
+}
+
+test "split_text refuses the sizes LangChain refuses" {
+    assert (try split_text("a", [], Options { chunk_size: 0, chunk_overlap: 0 })) is .Err(.ZeroChunkSize)
+    assert (try split_text("a", [], Options { chunk_size: 1, chunk_overlap: 2 })) is .Err(.OverlapTooLarge)
+    assert (try split_text("a", [], Options { chunk_size: 1, chunk_overlap: 1 })) is .Ok(_)
+}

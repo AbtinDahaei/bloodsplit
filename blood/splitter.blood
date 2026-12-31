@@ -1,0 +1,152 @@
+/// A port of LangChain's RecursiveCharacterTextSplitter (langchain-text-splitters 1.2.0),
+/// limited to literal separators and lengths counted in code points.
+namespace bloodsplit
+
+/// LangChain's `keep_separator`: `False`, `True`/`"start"`, `"end"`.
+@derive(Copy, Eq)
+pub enum Keep {
+    Drop
+    Start
+    End
+}
+
+/// The constructor arguments, with LangChain's `RecursiveCharacterTextSplitter` defaults.
+@derive(Copy)
+pub struct Options {
+    chunk_size: u64 = 4000
+    chunk_overlap: u64 = 200
+    keep: Keep = Keep.Start
+    strip: bool = true
+}
+
+/// The cases where LangChain raises `ValueError`. A negative overlap cannot be written as `u64`,
+/// so the Python side rejects that one.
+@derive(Copy)
+pub enum BadOptions {
+    ZeroChunkSize
+    OverlapTooLarge
+}
+
+pub fn split_text(text: str, separators: [str], options: Options) -> Vec<str> fails { BadOptions } {
+    if options.chunk_size == 0 { fail BadOptions.ZeroChunkSize }
+    if options.chunk_overlap > options.chunk_size { fail BadOptions.OverlapTooLarge }
+    let chunks: Vec<str> = []
+    if separators.is_empty() {
+        let defaults: Vec<str> = ["\n\n", "\n", " ", ""]
+        split_into(text, defaults, options, mut chunks)
+    } else {
+        split_into(text, separators, options, mut chunks)
+    }
+    chunks
+}
+
+/// `_split_text`: split on the first separator that occurs, then recurse into long pieces.
+fn split_into(text: str, separators: [str], options: Options, mut chunks: Vec<str>) {
+    // With no match the last separator is used and nothing is left to recurse with.
+    let chosen = separators.len() - 1
+    let rest = separators.len()
+    for i in 0..separators.len() {
+        if separators[i].is_empty() {
+            chosen = i
+            break
+        }
+        if text.contains(separators[i]) {
+            chosen = i
+            rest = i + 1
+            break
+        }
+    }
+
+    let pieces = split_with_separator(text, separators[chosen], options.keep)
+    let joiner = if options.keep == Keep.Drop { separators[chosen].clone() } else { "" }
+    // pieces[first..i] are the short pieces waiting to be merged.
+    let first: u64 = 0
+    for i in 0..pieces.len() {
+        if std.text.char_count(pieces[i]) < options.chunk_size { continue }
+        if first < i { merge_splits(pieces[first..i], joiner, options, mut chunks) }
+        if rest == separators.len() {
+            chunks.push(pieces[i].clone())
+        } else {
+            split_into(pieces[i], separators[rest..separators.len()], options, mut chunks)
+        }
+        first = i + 1
+    }
+    if first < pieces.len() { merge_splits(pieces[first..pieces.len()], joiner, options, mut chunks) }
+}
+
+/// `_split_text_with_regex` for a literal separator. Never returns an empty piece.
+pub fn split_with_separator(text: str, separator: str, keep: Keep) -> Vec<str> {
+    let pieces: Vec<str> = []
+    if separator.is_empty() {
+        // One piece per code point.
+        let start: u64 = 0
+        for end in 1..=text.len() {
+            if end == text.len() || text.is_char_boundary(end) {
+                pieces.push(text[start..end].clone())
+                start = end
+            }
+        }
+        return pieces
+    }
+    let parts = text.split(separator)
+    for i in 0..parts.len() {
+        let piece: str = ""
+        if keep == Keep.Start && i > 0 { piece.push(separator) }
+        piece.push(parts[i])
+        if keep == Keep.End && i + 1 < parts.len() { piece.push(separator) }
+        if !piece.is_empty() { pieces.push(move piece) }
+    }
+    pieces
+}
+
+/// `_merge_splits`: packs pieces into chunks, carrying up to `chunk_overlap` into the next one.
+pub fn merge_splits(pieces: [str], separator: str, options: Options, mut chunks: Vec<str>) {
+    let lengths: Vec<u64> = []
+    for i in 0..pieces.len() { lengths.push(std.text.char_count(pieces[i])) }
+    let separator_len = std.text.char_count(separator)
+
+    // pieces[start..i] is the chunk being built and `total` is its joined length.
+    let start: u64 = 0
+    let total: u64 = 0
+    for i in 0..pieces.len() {
+        let len = lengths[i]
+        if i > start && total + len + separator_len > options.chunk_size {
+            push_joined(pieces[start..i], separator, options.strip, mut chunks)
+            while total > options.chunk_overlap
+                || (total + len + (if i > start { separator_len } else { 0 }) > options.chunk_size && total > 0) {
+                total -= lengths[start] + (if i - start > 1 { separator_len } else { 0 })
+                start += 1
+            }
+        }
+        total += len + (if i > start { separator_len } else { 0 })
+    }
+    push_joined(pieces[start..pieces.len()], separator, options.strip, mut chunks)
+}
+
+/// `_join_docs`: an empty result is dropped.
+fn push_joined(pieces: [str], separator: str, strip: bool, mut chunks: Vec<str>) {
+    let text: str = ""
+    for i in 0..pieces.len() {
+        if i > 0 { text.push(separator) }
+        text.push(pieces[i])
+    }
+    let joined = if strip { strip_python(text).clone() } else { move text }
+    if !joined.is_empty() { chunks.push(move joined) }
+}
+
+/// Python's `str.strip()`: Unicode White_Space plus the four separators U+001C to U+001F.
+pub fn strip_python(text: str) -> str {
+    let start = text.len()
+    let end: u64 = 0
+    let at: u64 = 0
+    while at < text.len() {
+        let next = std.text.decode_char(text, at)
+        let c: u32 = next.c
+        if !((c >= 28 && c <= 31) || std.text.is_whitespace(next.c)) {
+            if start == text.len() { start = at }
+            end = at + next.len
+        }
+        at += next.len
+    }
+    if start == text.len() { "" } else { text[start..end] }
+}

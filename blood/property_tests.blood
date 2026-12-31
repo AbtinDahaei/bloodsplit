@@ -1,0 +1,80 @@
+/// Properties checked on generated input. A trap (overflow, out of bounds) fails the run.
+namespace bloodsplit
+
+/// Draws a string from pieces chosen to hit the edges: several scripts, spaces, separators.
+priv fn draw_text(mut t: std.Tape) -> str {
+    let atoms: Vec<str> = ["a", "b", " ", " ", "\n", "\n\n", ".", ", ", "س", "Բ", "😀", "\u{200c}", "\u{1c}", "\u{3000}", "aaaaaaaa"]
+    let text: str = ""
+    for _ in 0..t.pick(40) { text.push(atoms[t.pick(atoms.len())]) }
+    text
+}
+
+priv fn draw_options(mut t: std.Tape, strip: bool) -> Options {
+    let size = 1 + t.pick(20)
+    let keeps = [Keep.Drop, Keep.Start, Keep.End]
+    Options { chunk_size: size, chunk_overlap: t.pick(size + 1), keep: keeps[t.pick(3)], strip: strip }
+}
+
+priv fn draw_separators(mut t: std.Tape) -> Vec<str> {
+    let atoms: Vec<str> = ["\n\n", "\n", " ", "", ".", ", ", "aa", "س"]
+    let separators: Vec<str> = []
+    for _ in 0..t.pick(4) { separators.push(atoms[t.pick(atoms.len())].clone()) }
+    separators
+}
+
+test "no chunk is ever empty, whatever the separators" {
+    verify.property(seed: 1, trials: 3000) { mut t =>
+        let text = draw_text(mut t)
+        let separators = draw_separators(mut t)
+        let options = draw_options(mut t, t.pick(2) == 0)
+        let chunks = split_text(text, separators, options) ?? []
+        let ok = true
+        for i in 0..chunks.len() {
+            if chunks[i].is_empty() { ok = false }
+        }
+        ok
+    }
+}
+
+test "chunks respect chunk_size when the separators end in the empty string" {
+    verify.property(seed: 2, trials: 3000) { mut t =>
+        let text = draw_text(mut t)
+        let options = draw_options(mut t, t.pick(2) == 0)
+        // The default separators end in "", so every piece can be cut small enough.
+        let chunks = split_text(text, [], options) ?? []
+        let ok = true
+        for i in 0..chunks.len() {
+            if std.text.char_count(chunks[i]) > options.chunk_size { ok = false }
+        }
+        ok
+    }
+}
+
+test "with the separator kept, every chunk is a substring of the text" {
+    verify.property(seed: 3, trials: 3000) { mut t =>
+        let text = draw_text(mut t)
+        let separators = draw_separators(mut t)
+        let options = draw_options(mut t, true)
+        options.keep = if options.keep == Keep.End { Keep.End } else { Keep.Start }
+        let chunks = split_text(text, separators, options) ?? []
+        let ok = true
+        for i in 0..chunks.len() {
+            if !text.contains(chunks[i]) { ok = false }
+        }
+        ok
+    }
+}
+
+test "with no overlap and no stripping, the chunks add up to the text" {
+    verify.property(seed: 4, trials: 3000) { mut t =>
+        let text = draw_text(mut t)
+        let separators = draw_separators(mut t)
+        let options = draw_options(mut t, false)
+        options.chunk_overlap = 0
+        options.keep = if options.keep == Keep.End { Keep.End } else { Keep.Start }
+        let chunks = split_text(text, separators, options) ?? []
+        let joined: str = ""
+        for i in 0..chunks.len() { joined.push(chunks[i]) }
+        joined == text
+    }
+}
