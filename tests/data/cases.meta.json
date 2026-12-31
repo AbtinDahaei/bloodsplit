@@ -1,0 +1,8 @@
+{
+  "seed": 20261231,
+  "cases": 6077,
+  "python": "3.14.4",
+  "langchain-text-splitters": "1.2.0",
+  "langchain-core": "1.9.8",
+  "sha256": "e9e0883a0cb6e7a70fd3ae092d0c2b1f2b285ffaaf08dd2d900810fb8e2253cc"
+}
