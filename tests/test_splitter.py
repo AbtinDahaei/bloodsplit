@@ -1,12 +1,12 @@
 """Checks of the Python-to-Blood boundary. Behaviour is checked by scripts/parity.py."""
+import inspect
+import pickle
 import resource
-import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
-from bridge import RecursiveCharacterTextSplitter  # noqa: E402
+import langchain_text_splitters as langchain
+from bloodsplit import RecursiveCharacterTextSplitter
 
 
 class BoundaryTest(unittest.TestCase):
@@ -23,6 +23,27 @@ class BoundaryTest(unittest.TestCase):
     def test_lone_surrogate_is_refused(self):
         with self.assertRaises(ValueError):
             RecursiveCharacterTextSplitter().split_text("\ud800")
+
+    def test_takes_the_same_arguments_as_langchain(self):
+        def parameters(function):
+            return {name: p.default for name, p in inspect.signature(function).parameters.items()
+                    if p.kind is not p.VAR_KEYWORD}
+
+        theirs = parameters(langchain.TextSplitter.__init__)
+        theirs.update(parameters(langchain.RecursiveCharacterTextSplitter.__init__))
+        self.assertEqual(parameters(RecursiveCharacterTextSplitter.__init__), theirs)
+        positional = RecursiveCharacterTextSplitter(["|"], False, False, chunk_size=1, chunk_overlap=0)
+        self.assertEqual(positional.split_text("a|b"), ["a", "b"])
+
+    def test_unsupported_arguments_are_refused(self):
+        for kwargs in ({"is_separator_regex": True}, {"length_function": lambda s: 1},
+                       {"chunk_size": 10.5, "chunk_overlap": 0}):
+            with self.subTest(kwargs=list(kwargs)), self.assertRaises(NotImplementedError):
+                RecursiveCharacterTextSplitter(**kwargs)
+
+    def test_can_be_pickled(self):
+        splitter = RecursiveCharacterTextSplitter(["|"], chunk_size=1, chunk_overlap=0)
+        self.assertEqual(pickle.loads(pickle.dumps(splitter)).split_text("a|b"), splitter.split_text("a|b"))
 
     def test_threads(self):
         splitter = RecursiveCharacterTextSplitter(chunk_size=20, chunk_overlap=5)

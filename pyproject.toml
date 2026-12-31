@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bloodsplit"
+version = "0.1.0"
+description = "LangChain's RecursiveCharacterTextSplitter, implemented in Blood"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/bloodsplit"]
+artifacts = ["python/bloodsplit/libbloodsplit.so"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]

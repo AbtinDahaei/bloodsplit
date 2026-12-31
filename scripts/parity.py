@@ -9,8 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "python"))
-from bridge import RecursiveCharacterTextSplitter  # noqa: E402
+from bloodsplit import RecursiveCharacterTextSplitter
 
 
 def run(case):
