@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 RESULTS = Path(__file__).with_name("results")
-LIBRARIES = ["bloodsplit", "langchain", "chonkie", "semantic-text-splitter"]
+LIBRARIES = ["bloodsplit", "fast-text-splitter", "langchain", "chonkie", "semantic-text-splitter"]
 LABELS = {"langchain": "LangChain", "chonkie": "chonkie *", "semantic-text-splitter": "semantic-text-splitter *"}
 CORPORA = {"english": "English prose", "markdown": "Markdown", "code": "Source code", "persian": "Persian"}
 

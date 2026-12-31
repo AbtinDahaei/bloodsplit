@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-31T14:27:14+00:00",
+  "utc": "2026-12-31T15:47:34+00:00",
   "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
   "logical_cpus": 16,
   "governor": "powersave",
@@ -9,13 +9,14 @@
   "packages": {
     "bloodsplit": "0.1.0",
     "langchain": "1.2.0",
+    "fast-text-splitter": "0.3.2",
     "chonkie": "2.0.0",
     "semantic-text-splitter": "0.33.6"
   },
   "load_average_at_start": [
-    1.7080078125,
-    1.228515625,
-    0.97509765625
+    0.76806640625,
+    0.765625,
+    0.7626953125
   ],
   "chunk_size": 1000,
   "chunk_overlap": 200,

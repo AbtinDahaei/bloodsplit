@@ -1,4 +1,4 @@
-"""Measures the four splitters and writes bench/results/.
+"""Measures the five splitters and writes bench/results/.
 
     sh scripts/bench.sh     # builds, installs, downloads and runs everything
 
@@ -6,6 +6,7 @@ Every measurement runs in its own Python process (the "worker" half of this file
 """
 import csv
 import ctypes
+import hashlib
 import importlib
 import json
 import os
@@ -31,8 +32,10 @@ PROCESSES = 10       # fresh processes for memory and import time
 CALLS = 20_000       # calls per timed run for the call overhead
 
 MODULES = {"bloodsplit": "bloodsplit", "langchain": "langchain_text_splitters",
+           "fast-text-splitter": "fast_text_splitter",
            "chonkie": "chonkie", "semantic-text-splitter": "semantic_text_splitter"}
 PACKAGES = {"bloodsplit": "bloodsplit", "langchain": "langchain-text-splitters",
+            "fast-text-splitter": "fast-text-splitter",
             "chonkie": "chonkie", "semantic-text-splitter": "semantic-text-splitter"}
 NAMES = ["english", "markdown", "code", "persian"]
 
@@ -42,6 +45,8 @@ def splitter(library):
     module = importlib.import_module(MODULES[library])
     if library in ("bloodsplit", "langchain"):
         return module.RecursiveCharacterTextSplitter(chunk_size=SIZE, chunk_overlap=OVERLAP).split_text
+    if library == "fast-text-splitter":  # its own class, which has no dependencies
+        return module.RecursiveSplitter(chunk_size=SIZE, chunk_overlap=OVERLAP).split_text
     if library == "chonkie":  # its recursive chunker has no overlap setting
         return module.RecursiveChunker(tokenizer="character", chunk_size=SIZE).chunk
     return module.TextSplitter(SIZE, overlap=OVERLAP).chunks
@@ -74,9 +79,11 @@ def work_throughput(library, corpus):
     repeat = max(1, int(MIN_SECONDS / timed(split, text, 1)) + 1)
     seconds = [timed(split, text, repeat) for _ in range(RUNS)]
     chunks = split(text)
-    lengths = [len(getattr(c, "text", c)) for c in chunks]
+    texts = [getattr(c, "text", c) for c in chunks]
+    lengths = [len(t) for t in texts]
     return {"mb_per_s": [len(text.encode()) / 1e6 / s for s in seconds],
-            "chunks": len(lengths), "mean_length": statistics.mean(lengths)}
+            "chunks": len(lengths), "mean_length": statistics.mean(lengths),
+            "sha256": hashlib.sha256(json.dumps(texts).encode()).hexdigest()}
 
 
 def work_memory(library, corpus):
@@ -101,13 +108,13 @@ def work_import(library):
 def work_overhead():
     from bloodsplit import splitter as blood  # for the raw library handle
     prose = read("english")
-    ours, theirs = splitter("bloodsplit"), splitter("langchain")
+    functions = {name: splitter(name) for name in ("bloodsplit", "langchain", "fast-text-splitter")}
     cases = {("bare C call into the library", "bloodsplit"):
              (lambda _: blood._lib.blood_last_trap_code(), "")}
     for size in (0, 100, 1000, 10000):
         label = f"split_text, {size} characters"
-        cases[label, "bloodsplit"] = (ours, prose[2000:2000 + size])
-        cases[label, "langchain"] = (theirs, prose[2000:2000 + size])
+        for name, function in functions.items():
+            cases[label, name] = (function, prose[2000:2000 + size])
     rows = []
     for (label, library), (function, argument) in cases.items():
         once = timed(function, argument, 100)
@@ -164,7 +171,8 @@ def main():
         print(f"throughput {library} {corpus}", file=sys.stderr)
         result = worker("throughput", library, corpus)
         add("throughput", library, corpus, result["mb_per_s"], "MB/s")
-        shapes.append([library, corpus, result["chunks"], round(result["mean_length"])])
+        shapes.append([library, corpus, result["chunks"], round(result["mean_length"]),
+                       result["sha256"]])
 
     print("memory", file=sys.stderr)
     samples = [[worker("memory", *job) for job in jobs] for _ in range(PROCESSES)]
@@ -204,7 +212,7 @@ def main():
         out.writerows(summary)
     with open(RESULTS / "chunks.csv", "w", newline="") as file:
         out = csv.writer(file, lineterminator="\n")
-        out.writerow(["library", "corpus", "chunks", "mean_length"])
+        out.writerow(["library", "corpus", "chunks", "mean_length", "sha256"])
         out.writerows(sorted(shapes, key=lambda row: (row[1], list(MODULES).index(row[0]))))
     (RESULTS / "environment.json").write_text(json.dumps(env, indent=2) + "\n")
 

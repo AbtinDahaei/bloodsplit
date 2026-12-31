@@ -40,6 +40,10 @@ The fix was to stop building strings. A piece is now a pair of byte offsets into
 only finished chunks are copied. Blood's `[u8]` slices are views, so recursing into part of the
 text copies nothing. After that it ran at 1.6 to 8.6 times LangChain's speed.
 
+**Memory.** Python also turned all the chunks into one big string before cutting it up, which costs
+up to four bytes a character. Decoding each chunk on its own cut the memory a split needs by about
+a third to a half, and raised the speed again, to 2.5 to 8.6 times LangChain's.
+
 **Two definitions of whitespace.** `str.strip()` also removes U+001C to U+001F, which are not
 Unicode `White_Space`. Blood's library follows Unicode, so the port has its own check, and a test
 now compares it with Python on every code point.
@@ -57,10 +61,13 @@ results until they were checked.
 
 ## Where it stands
 
-It is not the fastest splitter. chonkie is faster on three of the four texts, though it produces
-different chunks. On very short inputs LangChain beats bloodsplit, because crossing from Python
+It is not the fastest splitter, even among those with LangChain's output.
+[fast-text-splitter](https://github.com/aarav-agarwal331/fast-text-splitter), in C++, returned the
+same chunks and was 1.6 to 3.5 times faster on three of the four texts, level on the fourth. chonkie
+is also faster on three, though it produces different chunks. On very short inputs LangChain beats bloodsplit, because crossing from Python
 costs more than the work. Splitting also takes more memory than in LangChain. What bloodsplit
 offers is the same output, faster on larger texts, with an import of about a millisecond instead
-of about half a second.
+of well over a hundred milliseconds. What I would claim for it is evidence: a fixed answer key,
+random-input comparisons and a benchmark anyone can rerun.
 
 Code and benchmark: <https://github.com/AbtinDahaei/bloodsplit>

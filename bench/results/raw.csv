@@ -1,244 +1,364 @@
 metric,library,corpus,run,value,unit
-throughput,chonkie,code,0,823.654,MB/s
-throughput,chonkie,code,1,840.901,MB/s
-throughput,chonkie,code,2,858.518,MB/s
-throughput,chonkie,code,3,856.94,MB/s
-throughput,chonkie,code,4,861.26,MB/s
-throughput,chonkie,code,5,856.575,MB/s
-throughput,chonkie,code,6,845.487,MB/s
-throughput,chonkie,code,7,861.434,MB/s
-throughput,chonkie,code,8,855.601,MB/s
-throughput,chonkie,code,9,860.314,MB/s
-throughput,chonkie,code,10,854.945,MB/s
-throughput,chonkie,code,11,837.86,MB/s
-throughput,chonkie,code,12,830.502,MB/s
-throughput,chonkie,code,13,846.394,MB/s
-throughput,chonkie,code,14,841.604,MB/s
-throughput,semantic-text-splitter,code,0,314.381,MB/s
-throughput,semantic-text-splitter,code,1,312.101,MB/s
-throughput,semantic-text-splitter,code,2,310.364,MB/s
-throughput,semantic-text-splitter,code,3,307.425,MB/s
-throughput,semantic-text-splitter,code,4,310.483,MB/s
-throughput,semantic-text-splitter,code,5,307.84,MB/s
-throughput,semantic-text-splitter,code,6,311.625,MB/s
-throughput,semantic-text-splitter,code,7,308.266,MB/s
-throughput,semantic-text-splitter,code,8,308.045,MB/s
-throughput,semantic-text-splitter,code,9,307.344,MB/s
-throughput,semantic-text-splitter,code,10,307.642,MB/s
-throughput,semantic-text-splitter,code,11,305.743,MB/s
-throughput,semantic-text-splitter,code,12,309.779,MB/s
-throughput,semantic-text-splitter,code,13,298.244,MB/s
-throughput,semantic-text-splitter,code,14,297.581,MB/s
-throughput,langchain,markdown,0,226.222,MB/s
-throughput,langchain,markdown,1,229.855,MB/s
-throughput,langchain,markdown,2,224.834,MB/s
-throughput,langchain,markdown,3,223.761,MB/s
-throughput,langchain,markdown,4,219.146,MB/s
-throughput,langchain,markdown,5,209.684,MB/s
-throughput,langchain,markdown,6,213.22,MB/s
-throughput,langchain,markdown,7,225.351,MB/s
-throughput,langchain,markdown,8,226.039,MB/s
-throughput,langchain,markdown,9,225.628,MB/s
-throughput,langchain,markdown,10,222.513,MB/s
-throughput,langchain,markdown,11,220.422,MB/s
-throughput,langchain,markdown,12,218.656,MB/s
-throughput,langchain,markdown,13,222.075,MB/s
-throughput,langchain,markdown,14,225.799,MB/s
-throughput,bloodsplit,markdown,0,360.028,MB/s
-throughput,bloodsplit,markdown,1,366.31,MB/s
-throughput,bloodsplit,markdown,2,368.35,MB/s
-throughput,bloodsplit,markdown,3,365.788,MB/s
-throughput,bloodsplit,markdown,4,360.983,MB/s
-throughput,bloodsplit,markdown,5,365.125,MB/s
-throughput,bloodsplit,markdown,6,370.363,MB/s
-throughput,bloodsplit,markdown,7,367.752,MB/s
-throughput,bloodsplit,markdown,8,348.034,MB/s
-throughput,bloodsplit,markdown,9,345.008,MB/s
-throughput,bloodsplit,markdown,10,353.298,MB/s
-throughput,bloodsplit,markdown,11,355.75,MB/s
-throughput,bloodsplit,markdown,12,365.889,MB/s
-throughput,bloodsplit,markdown,13,360.786,MB/s
-throughput,bloodsplit,markdown,14,364.384,MB/s
-throughput,chonkie,markdown,0,981.11,MB/s
-throughput,chonkie,markdown,1,1017.41,MB/s
-throughput,chonkie,markdown,2,993.811,MB/s
-throughput,chonkie,markdown,3,953.175,MB/s
-throughput,chonkie,markdown,4,1027.43,MB/s
-throughput,chonkie,markdown,5,1094.93,MB/s
-throughput,chonkie,markdown,6,1088.37,MB/s
-throughput,chonkie,markdown,7,1099.39,MB/s
-throughput,chonkie,markdown,8,1082.93,MB/s
-throughput,chonkie,markdown,9,1068.57,MB/s
-throughput,chonkie,markdown,10,1049.32,MB/s
-throughput,chonkie,markdown,11,936.336,MB/s
-throughput,chonkie,markdown,12,985.862,MB/s
-throughput,chonkie,markdown,13,976.029,MB/s
-throughput,chonkie,markdown,14,1073.82,MB/s
-throughput,bloodsplit,code,0,640.693,MB/s
-throughput,bloodsplit,code,1,713.411,MB/s
-throughput,bloodsplit,code,2,704.085,MB/s
-throughput,bloodsplit,code,3,767.928,MB/s
-throughput,bloodsplit,code,4,747.942,MB/s
-throughput,bloodsplit,code,5,845.737,MB/s
-throughput,bloodsplit,code,6,866.175,MB/s
-throughput,bloodsplit,code,7,815.637,MB/s
-throughput,bloodsplit,code,8,822.819,MB/s
-throughput,bloodsplit,code,9,846.492,MB/s
-throughput,bloodsplit,code,10,871.511,MB/s
-throughput,bloodsplit,code,11,875.416,MB/s
-throughput,bloodsplit,code,12,899.117,MB/s
-throughput,bloodsplit,code,13,886.051,MB/s
-throughput,bloodsplit,code,14,901.411,MB/s
-throughput,bloodsplit,persian,0,187.025,MB/s
-throughput,bloodsplit,persian,1,192.61,MB/s
-throughput,bloodsplit,persian,2,201.478,MB/s
-throughput,bloodsplit,persian,3,202.239,MB/s
-throughput,bloodsplit,persian,4,203.268,MB/s
-throughput,bloodsplit,persian,5,203.058,MB/s
-throughput,bloodsplit,persian,6,203.25,MB/s
-throughput,bloodsplit,persian,7,203.453,MB/s
-throughput,bloodsplit,persian,8,203.856,MB/s
-throughput,bloodsplit,persian,9,204.869,MB/s
-throughput,bloodsplit,persian,10,202.492,MB/s
-throughput,bloodsplit,persian,11,201.713,MB/s
-throughput,bloodsplit,persian,12,202.085,MB/s
-throughput,bloodsplit,persian,13,195.011,MB/s
-throughput,bloodsplit,persian,14,196.674,MB/s
-throughput,chonkie,persian,0,1921.6,MB/s
-throughput,chonkie,persian,1,1926.11,MB/s
-throughput,chonkie,persian,2,1919.97,MB/s
-throughput,chonkie,persian,3,1764.91,MB/s
-throughput,chonkie,persian,4,1814.63,MB/s
-throughput,chonkie,persian,5,1849.58,MB/s
-throughput,chonkie,persian,6,1650.59,MB/s
-throughput,chonkie,persian,7,1881.32,MB/s
-throughput,chonkie,persian,8,1868.01,MB/s
-throughput,chonkie,persian,9,1827.15,MB/s
-throughput,chonkie,persian,10,1813.5,MB/s
-throughput,chonkie,persian,11,1806.21,MB/s
-throughput,chonkie,persian,12,1883.46,MB/s
-throughput,chonkie,persian,13,1875.42,MB/s
-throughput,chonkie,persian,14,1877.73,MB/s
-throughput,semantic-text-splitter,markdown,0,327.173,MB/s
-throughput,semantic-text-splitter,markdown,1,321.791,MB/s
-throughput,semantic-text-splitter,markdown,2,335.75,MB/s
-throughput,semantic-text-splitter,markdown,3,338.781,MB/s
-throughput,semantic-text-splitter,markdown,4,342.031,MB/s
-throughput,semantic-text-splitter,markdown,5,336.116,MB/s
-throughput,semantic-text-splitter,markdown,6,346.146,MB/s
-throughput,semantic-text-splitter,markdown,7,340.24,MB/s
-throughput,semantic-text-splitter,markdown,8,343.144,MB/s
-throughput,semantic-text-splitter,markdown,9,347.074,MB/s
-throughput,semantic-text-splitter,markdown,10,344.546,MB/s
-throughput,semantic-text-splitter,markdown,11,344.227,MB/s
-throughput,semantic-text-splitter,markdown,12,342.841,MB/s
-throughput,semantic-text-splitter,markdown,13,343.526,MB/s
-throughput,semantic-text-splitter,markdown,14,342.127,MB/s
-throughput,langchain,persian,0,23.4815,MB/s
-throughput,langchain,persian,1,23.6003,MB/s
-throughput,langchain,persian,2,23.7395,MB/s
-throughput,langchain,persian,3,23.3631,MB/s
-throughput,langchain,persian,4,23.7321,MB/s
-throughput,langchain,persian,5,23.7211,MB/s
-throughput,langchain,persian,6,23.6396,MB/s
-throughput,langchain,persian,7,23.6129,MB/s
-throughput,langchain,persian,8,23.8209,MB/s
-throughput,langchain,persian,9,23.6238,MB/s
-throughput,langchain,persian,10,23.7254,MB/s
-throughput,langchain,persian,11,22.9436,MB/s
-throughput,langchain,persian,12,21.7984,MB/s
-throughput,langchain,persian,13,23.446,MB/s
-throughput,langchain,persian,14,23.3657,MB/s
-throughput,chonkie,english,0,1245.94,MB/s
-throughput,chonkie,english,1,1229.46,MB/s
-throughput,chonkie,english,2,1237.14,MB/s
-throughput,chonkie,english,3,1237.54,MB/s
-throughput,chonkie,english,4,1239.98,MB/s
-throughput,chonkie,english,5,1241.18,MB/s
-throughput,chonkie,english,6,1253.68,MB/s
-throughput,chonkie,english,7,1255.51,MB/s
-throughput,chonkie,english,8,1219.55,MB/s
-throughput,chonkie,english,9,1206.49,MB/s
-throughput,chonkie,english,10,1242.91,MB/s
-throughput,chonkie,english,11,1230.02,MB/s
-throughput,chonkie,english,12,1249.38,MB/s
-throughput,chonkie,english,13,1242.42,MB/s
-throughput,chonkie,english,14,1249.39,MB/s
-throughput,langchain,english,0,221.726,MB/s
-throughput,langchain,english,1,223.792,MB/s
-throughput,langchain,english,2,220.369,MB/s
-throughput,langchain,english,3,220.143,MB/s
-throughput,langchain,english,4,221.402,MB/s
-throughput,langchain,english,5,221.675,MB/s
-throughput,langchain,english,6,214.038,MB/s
-throughput,langchain,english,7,211.04,MB/s
-throughput,langchain,english,8,218.323,MB/s
-throughput,langchain,english,9,213.485,MB/s
-throughput,langchain,english,10,212.159,MB/s
-throughput,langchain,english,11,217.997,MB/s
-throughput,langchain,english,12,220.004,MB/s
-throughput,langchain,english,13,218.833,MB/s
-throughput,langchain,english,14,219.14,MB/s
-throughput,bloodsplit,english,0,503.991,MB/s
-throughput,bloodsplit,english,1,499.002,MB/s
-throughput,bloodsplit,english,2,513.184,MB/s
-throughput,bloodsplit,english,3,517.377,MB/s
-throughput,bloodsplit,english,4,519.075,MB/s
-throughput,bloodsplit,english,5,513.501,MB/s
-throughput,bloodsplit,english,6,517.57,MB/s
-throughput,bloodsplit,english,7,521.346,MB/s
-throughput,bloodsplit,english,8,519.051,MB/s
-throughput,bloodsplit,english,9,516.339,MB/s
-throughput,bloodsplit,english,10,519.235,MB/s
-throughput,bloodsplit,english,11,519.241,MB/s
-throughput,bloodsplit,english,12,519.876,MB/s
-throughput,bloodsplit,english,13,512.724,MB/s
-throughput,bloodsplit,english,14,523.396,MB/s
-throughput,langchain,code,0,203.831,MB/s
-throughput,langchain,code,1,210.367,MB/s
-throughput,langchain,code,2,213.781,MB/s
-throughput,langchain,code,3,212.507,MB/s
-throughput,langchain,code,4,217.693,MB/s
-throughput,langchain,code,5,216.789,MB/s
-throughput,langchain,code,6,211.094,MB/s
-throughput,langchain,code,7,218.75,MB/s
-throughput,langchain,code,8,216.625,MB/s
-throughput,langchain,code,9,213.739,MB/s
-throughput,langchain,code,10,214.376,MB/s
-throughput,langchain,code,11,217.009,MB/s
-throughput,langchain,code,12,216.574,MB/s
-throughput,langchain,code,13,215.178,MB/s
-throughput,langchain,code,14,213.255,MB/s
-throughput,semantic-text-splitter,persian,0,193.63,MB/s
-throughput,semantic-text-splitter,persian,1,193.8,MB/s
-throughput,semantic-text-splitter,persian,2,192.908,MB/s
-throughput,semantic-text-splitter,persian,3,193.447,MB/s
-throughput,semantic-text-splitter,persian,4,193.905,MB/s
-throughput,semantic-text-splitter,persian,5,193.485,MB/s
-throughput,semantic-text-splitter,persian,6,194.008,MB/s
-throughput,semantic-text-splitter,persian,7,193.231,MB/s
-throughput,semantic-text-splitter,persian,8,193.474,MB/s
-throughput,semantic-text-splitter,persian,9,192.019,MB/s
-throughput,semantic-text-splitter,persian,10,191.232,MB/s
-throughput,semantic-text-splitter,persian,11,190.576,MB/s
-throughput,semantic-text-splitter,persian,12,193.023,MB/s
-throughput,semantic-text-splitter,persian,13,192.711,MB/s
-throughput,semantic-text-splitter,persian,14,192.638,MB/s
-throughput,semantic-text-splitter,english,0,355.622,MB/s
-throughput,semantic-text-splitter,english,1,353.886,MB/s
-throughput,semantic-text-splitter,english,2,352.783,MB/s
-throughput,semantic-text-splitter,english,3,352.361,MB/s
-throughput,semantic-text-splitter,english,4,352.589,MB/s
-throughput,semantic-text-splitter,english,5,354.187,MB/s
-throughput,semantic-text-splitter,english,6,354.047,MB/s
-throughput,semantic-text-splitter,english,7,355.012,MB/s
-throughput,semantic-text-splitter,english,8,354.924,MB/s
-throughput,semantic-text-splitter,english,9,354.272,MB/s
-throughput,semantic-text-splitter,english,10,355.362,MB/s
-throughput,semantic-text-splitter,english,11,355.326,MB/s
-throughput,semantic-text-splitter,english,12,355.055,MB/s
-throughput,semantic-text-splitter,english,13,354.807,MB/s
-throughput,semantic-text-splitter,english,14,354.711,MB/s
+throughput,fast-text-splitter,code,0,1158.21,MB/s
+throughput,fast-text-splitter,code,1,1157.99,MB/s
+throughput,fast-text-splitter,code,2,1151.48,MB/s
+throughput,fast-text-splitter,code,3,1155.39,MB/s
+throughput,fast-text-splitter,code,4,1159.16,MB/s
+throughput,fast-text-splitter,code,5,1163.07,MB/s
+throughput,fast-text-splitter,code,6,1160.69,MB/s
+throughput,fast-text-splitter,code,7,1158.07,MB/s
+throughput,fast-text-splitter,code,8,1159.2,MB/s
+throughput,fast-text-splitter,code,9,1158.32,MB/s
+throughput,fast-text-splitter,code,10,1156.69,MB/s
+throughput,fast-text-splitter,code,11,1160.13,MB/s
+throughput,fast-text-splitter,code,12,1159.14,MB/s
+throughput,fast-text-splitter,code,13,1162.12,MB/s
+throughput,fast-text-splitter,code,14,1156.84,MB/s
+throughput,semantic-text-splitter,code,0,324.831,MB/s
+throughput,semantic-text-splitter,code,1,324.627,MB/s
+throughput,semantic-text-splitter,code,2,323.853,MB/s
+throughput,semantic-text-splitter,code,3,324.697,MB/s
+throughput,semantic-text-splitter,code,4,324.475,MB/s
+throughput,semantic-text-splitter,code,5,323.885,MB/s
+throughput,semantic-text-splitter,code,6,319.249,MB/s
+throughput,semantic-text-splitter,code,7,324.339,MB/s
+throughput,semantic-text-splitter,code,8,324.609,MB/s
+throughput,semantic-text-splitter,code,9,324.432,MB/s
+throughput,semantic-text-splitter,code,10,324.719,MB/s
+throughput,semantic-text-splitter,code,11,323.624,MB/s
+throughput,semantic-text-splitter,code,12,324.264,MB/s
+throughput,semantic-text-splitter,code,13,325.169,MB/s
+throughput,semantic-text-splitter,code,14,323.696,MB/s
+throughput,semantic-text-splitter,english,0,361.705,MB/s
+throughput,semantic-text-splitter,english,1,361.847,MB/s
+throughput,semantic-text-splitter,english,2,362.285,MB/s
+throughput,semantic-text-splitter,english,3,362.325,MB/s
+throughput,semantic-text-splitter,english,4,362.509,MB/s
+throughput,semantic-text-splitter,english,5,362.393,MB/s
+throughput,semantic-text-splitter,english,6,362.803,MB/s
+throughput,semantic-text-splitter,english,7,362.659,MB/s
+throughput,semantic-text-splitter,english,8,362.895,MB/s
+throughput,semantic-text-splitter,english,9,362.336,MB/s
+throughput,semantic-text-splitter,english,10,361.485,MB/s
+throughput,semantic-text-splitter,english,11,361.455,MB/s
+throughput,semantic-text-splitter,english,12,359.608,MB/s
+throughput,semantic-text-splitter,english,13,360.079,MB/s
+throughput,semantic-text-splitter,english,14,360.884,MB/s
+throughput,chonkie,code,0,856.939,MB/s
+throughput,chonkie,code,1,864.862,MB/s
+throughput,chonkie,code,2,867.286,MB/s
+throughput,chonkie,code,3,866.162,MB/s
+throughput,chonkie,code,4,865.425,MB/s
+throughput,chonkie,code,5,865.647,MB/s
+throughput,chonkie,code,6,865.845,MB/s
+throughput,chonkie,code,7,866.002,MB/s
+throughput,chonkie,code,8,866.634,MB/s
+throughput,chonkie,code,9,866.193,MB/s
+throughput,chonkie,code,10,863.478,MB/s
+throughput,chonkie,code,11,861.74,MB/s
+throughput,chonkie,code,12,865.058,MB/s
+throughput,chonkie,code,13,863.931,MB/s
+throughput,chonkie,code,14,864.665,MB/s
+throughput,bloodsplit,english,0,635.736,MB/s
+throughput,bloodsplit,english,1,638.523,MB/s
+throughput,bloodsplit,english,2,635.571,MB/s
+throughput,bloodsplit,english,3,638.13,MB/s
+throughput,bloodsplit,english,4,635.929,MB/s
+throughput,bloodsplit,english,5,631.329,MB/s
+throughput,bloodsplit,english,6,635.454,MB/s
+throughput,bloodsplit,english,7,634.772,MB/s
+throughput,bloodsplit,english,8,635.415,MB/s
+throughput,bloodsplit,english,9,634.828,MB/s
+throughput,bloodsplit,english,10,634.065,MB/s
+throughput,bloodsplit,english,11,631.915,MB/s
+throughput,bloodsplit,english,12,632.777,MB/s
+throughput,bloodsplit,english,13,632.127,MB/s
+throughput,bloodsplit,english,14,634.341,MB/s
+throughput,semantic-text-splitter,markdown,0,354.94,MB/s
+throughput,semantic-text-splitter,markdown,1,353.697,MB/s
+throughput,semantic-text-splitter,markdown,2,353.489,MB/s
+throughput,semantic-text-splitter,markdown,3,351.314,MB/s
+throughput,semantic-text-splitter,markdown,4,354.028,MB/s
+throughput,semantic-text-splitter,markdown,5,353.808,MB/s
+throughput,semantic-text-splitter,markdown,6,352.878,MB/s
+throughput,semantic-text-splitter,markdown,7,353.273,MB/s
+throughput,semantic-text-splitter,markdown,8,354.024,MB/s
+throughput,semantic-text-splitter,markdown,9,353.807,MB/s
+throughput,semantic-text-splitter,markdown,10,354.193,MB/s
+throughput,semantic-text-splitter,markdown,11,354.275,MB/s
+throughput,semantic-text-splitter,markdown,12,354.041,MB/s
+throughput,semantic-text-splitter,markdown,13,353.318,MB/s
+throughput,semantic-text-splitter,markdown,14,353.953,MB/s
+throughput,fast-text-splitter,persian,0,770.405,MB/s
+throughput,fast-text-splitter,persian,1,772.533,MB/s
+throughput,fast-text-splitter,persian,2,771.063,MB/s
+throughput,fast-text-splitter,persian,3,771.54,MB/s
+throughput,fast-text-splitter,persian,4,771.328,MB/s
+throughput,fast-text-splitter,persian,5,771.983,MB/s
+throughput,fast-text-splitter,persian,6,769.607,MB/s
+throughput,fast-text-splitter,persian,7,769.849,MB/s
+throughput,fast-text-splitter,persian,8,770.451,MB/s
+throughput,fast-text-splitter,persian,9,768.092,MB/s
+throughput,fast-text-splitter,persian,10,754.542,MB/s
+throughput,fast-text-splitter,persian,11,747.324,MB/s
+throughput,fast-text-splitter,persian,12,768.406,MB/s
+throughput,fast-text-splitter,persian,13,771.247,MB/s
+throughput,fast-text-splitter,persian,14,770.807,MB/s
+throughput,bloodsplit,code,0,1193.97,MB/s
+throughput,bloodsplit,code,1,1185.16,MB/s
+throughput,bloodsplit,code,2,1178.95,MB/s
+throughput,bloodsplit,code,3,1192.66,MB/s
+throughput,bloodsplit,code,4,1169.52,MB/s
+throughput,bloodsplit,code,5,1187.63,MB/s
+throughput,bloodsplit,code,6,1188.05,MB/s
+throughput,bloodsplit,code,7,1186.31,MB/s
+throughput,bloodsplit,code,8,1190.14,MB/s
+throughput,bloodsplit,code,9,1188.92,MB/s
+throughput,bloodsplit,code,10,1189.63,MB/s
+throughput,bloodsplit,code,11,1185.29,MB/s
+throughput,bloodsplit,code,12,1191.5,MB/s
+throughput,bloodsplit,code,13,1189.29,MB/s
+throughput,bloodsplit,code,14,1187.55,MB/s
+throughput,bloodsplit,persian,0,220.459,MB/s
+throughput,bloodsplit,persian,1,219.355,MB/s
+throughput,bloodsplit,persian,2,219.34,MB/s
+throughput,bloodsplit,persian,3,219.846,MB/s
+throughput,bloodsplit,persian,4,218.754,MB/s
+throughput,bloodsplit,persian,5,218.774,MB/s
+throughput,bloodsplit,persian,6,219.611,MB/s
+throughput,bloodsplit,persian,7,219.583,MB/s
+throughput,bloodsplit,persian,8,219.919,MB/s
+throughput,bloodsplit,persian,9,219.859,MB/s
+throughput,bloodsplit,persian,10,219.946,MB/s
+throughput,bloodsplit,persian,11,218.119,MB/s
+throughput,bloodsplit,persian,12,218.518,MB/s
+throughput,bloodsplit,persian,13,219.821,MB/s
+throughput,bloodsplit,persian,14,219.797,MB/s
+throughput,fast-text-splitter,markdown,0,945.89,MB/s
+throughput,fast-text-splitter,markdown,1,937.425,MB/s
+throughput,fast-text-splitter,markdown,2,948.114,MB/s
+throughput,fast-text-splitter,markdown,3,943.498,MB/s
+throughput,fast-text-splitter,markdown,4,945.567,MB/s
+throughput,fast-text-splitter,markdown,5,946.459,MB/s
+throughput,fast-text-splitter,markdown,6,945.856,MB/s
+throughput,fast-text-splitter,markdown,7,947.036,MB/s
+throughput,fast-text-splitter,markdown,8,941.509,MB/s
+throughput,fast-text-splitter,markdown,9,946.008,MB/s
+throughput,fast-text-splitter,markdown,10,941.515,MB/s
+throughput,fast-text-splitter,markdown,11,945.051,MB/s
+throughput,fast-text-splitter,markdown,12,941.8,MB/s
+throughput,fast-text-splitter,markdown,13,939.644,MB/s
+throughput,fast-text-splitter,markdown,14,939.262,MB/s
+throughput,langchain,markdown,0,224.641,MB/s
+throughput,langchain,markdown,1,225.087,MB/s
+throughput,langchain,markdown,2,223.844,MB/s
+throughput,langchain,markdown,3,223.511,MB/s
+throughput,langchain,markdown,4,225.589,MB/s
+throughput,langchain,markdown,5,225.212,MB/s
+throughput,langchain,markdown,6,228.745,MB/s
+throughput,langchain,markdown,7,228.252,MB/s
+throughput,langchain,markdown,8,227.839,MB/s
+throughput,langchain,markdown,9,227.993,MB/s
+throughput,langchain,markdown,10,227.265,MB/s
+throughput,langchain,markdown,11,227.782,MB/s
+throughput,langchain,markdown,12,226.39,MB/s
+throughput,langchain,markdown,13,228.216,MB/s
+throughput,langchain,markdown,14,227.827,MB/s
+throughput,langchain,persian,0,25.454,MB/s
+throughput,langchain,persian,1,25.6208,MB/s
+throughput,langchain,persian,2,25.563,MB/s
+throughput,langchain,persian,3,25.4625,MB/s
+throughput,langchain,persian,4,25.5181,MB/s
+throughput,langchain,persian,5,25.474,MB/s
+throughput,langchain,persian,6,25.2366,MB/s
+throughput,langchain,persian,7,25.4695,MB/s
+throughput,langchain,persian,8,25.5458,MB/s
+throughput,langchain,persian,9,25.645,MB/s
+throughput,langchain,persian,10,25.6892,MB/s
+throughput,langchain,persian,11,25.2089,MB/s
+throughput,langchain,persian,12,24.9095,MB/s
+throughput,langchain,persian,13,25.151,MB/s
+throughput,langchain,persian,14,25.118,MB/s
+throughput,langchain,english,0,231.944,MB/s
+throughput,langchain,english,1,230.976,MB/s
+throughput,langchain,english,2,232.069,MB/s
+throughput,langchain,english,3,235.205,MB/s
+throughput,langchain,english,4,231.679,MB/s
+throughput,langchain,english,5,235.158,MB/s
+throughput,langchain,english,6,235.887,MB/s
+throughput,langchain,english,7,235.183,MB/s
+throughput,langchain,english,8,236.74,MB/s
+throughput,langchain,english,9,234.402,MB/s
+throughput,langchain,english,10,233.526,MB/s
+throughput,langchain,english,11,232.41,MB/s
+throughput,langchain,english,12,232.703,MB/s
+throughput,langchain,english,13,232.994,MB/s
+throughput,langchain,english,14,224.485,MB/s
+throughput,semantic-text-splitter,persian,0,203.33,MB/s
+throughput,semantic-text-splitter,persian,1,203.562,MB/s
+throughput,semantic-text-splitter,persian,2,200.113,MB/s
+throughput,semantic-text-splitter,persian,3,194.055,MB/s
+throughput,semantic-text-splitter,persian,4,193.603,MB/s
+throughput,semantic-text-splitter,persian,5,202.934,MB/s
+throughput,semantic-text-splitter,persian,6,202.984,MB/s
+throughput,semantic-text-splitter,persian,7,203.264,MB/s
+throughput,semantic-text-splitter,persian,8,202.781,MB/s
+throughput,semantic-text-splitter,persian,9,203.258,MB/s
+throughput,semantic-text-splitter,persian,10,202.859,MB/s
+throughput,semantic-text-splitter,persian,11,203.492,MB/s
+throughput,semantic-text-splitter,persian,12,203.323,MB/s
+throughput,semantic-text-splitter,persian,13,203.74,MB/s
+throughput,semantic-text-splitter,persian,14,203.699,MB/s
+throughput,langchain,code,0,206.092,MB/s
+throughput,langchain,code,1,204.199,MB/s
+throughput,langchain,code,2,208.926,MB/s
+throughput,langchain,code,3,208.83,MB/s
+throughput,langchain,code,4,210.288,MB/s
+throughput,langchain,code,5,211.095,MB/s
+throughput,langchain,code,6,210.462,MB/s
+throughput,langchain,code,7,210.65,MB/s
+throughput,langchain,code,8,209.277,MB/s
+throughput,langchain,code,9,210.714,MB/s
+throughput,langchain,code,10,211.521,MB/s
+throughput,langchain,code,11,210.37,MB/s
+throughput,langchain,code,12,208.288,MB/s
+throughput,langchain,code,13,208.292,MB/s
+throughput,langchain,code,14,207.669,MB/s
+throughput,chonkie,persian,0,2008.36,MB/s
+throughput,chonkie,persian,1,2004.3,MB/s
+throughput,chonkie,persian,2,2002.23,MB/s
+throughput,chonkie,persian,3,2006.51,MB/s
+throughput,chonkie,persian,4,1996.38,MB/s
+throughput,chonkie,persian,5,1996.67,MB/s
+throughput,chonkie,persian,6,1999.96,MB/s
+throughput,chonkie,persian,7,2005.69,MB/s
+throughput,chonkie,persian,8,2009.24,MB/s
+throughput,chonkie,persian,9,2002.11,MB/s
+throughput,chonkie,persian,10,1991.44,MB/s
+throughput,chonkie,persian,11,1997.31,MB/s
+throughput,chonkie,persian,12,2007.76,MB/s
+throughput,chonkie,persian,13,2003.03,MB/s
+throughput,chonkie,persian,14,1999.09,MB/s
+throughput,fast-text-splitter,english,0,1285.97,MB/s
+throughput,fast-text-splitter,english,1,1286.94,MB/s
+throughput,fast-text-splitter,english,2,1289.79,MB/s
+throughput,fast-text-splitter,english,3,1291.67,MB/s
+throughput,fast-text-splitter,english,4,1284.73,MB/s
+throughput,fast-text-splitter,english,5,1289.43,MB/s
+throughput,fast-text-splitter,english,6,1288.13,MB/s
+throughput,fast-text-splitter,english,7,1290.56,MB/s
+throughput,fast-text-splitter,english,8,1289.67,MB/s
+throughput,fast-text-splitter,english,9,1285.4,MB/s
+throughput,fast-text-splitter,english,10,1291.45,MB/s
+throughput,fast-text-splitter,english,11,1279.35,MB/s
+throughput,fast-text-splitter,english,12,1289.6,MB/s
+throughput,fast-text-splitter,english,13,1278.85,MB/s
+throughput,fast-text-splitter,english,14,1289.18,MB/s
+throughput,bloodsplit,markdown,0,569.551,MB/s
+throughput,bloodsplit,markdown,1,575.975,MB/s
+throughput,bloodsplit,markdown,2,576.927,MB/s
+throughput,bloodsplit,markdown,3,574.457,MB/s
+throughput,bloodsplit,markdown,4,577.259,MB/s
+throughput,bloodsplit,markdown,5,573.396,MB/s
+throughput,bloodsplit,markdown,6,573.837,MB/s
+throughput,bloodsplit,markdown,7,575.034,MB/s
+throughput,bloodsplit,markdown,8,575.365,MB/s
+throughput,bloodsplit,markdown,9,572.708,MB/s
+throughput,bloodsplit,markdown,10,570.248,MB/s
+throughput,bloodsplit,markdown,11,551.599,MB/s
+throughput,bloodsplit,markdown,12,569.178,MB/s
+throughput,bloodsplit,markdown,13,570.797,MB/s
+throughput,bloodsplit,markdown,14,567.895,MB/s
+throughput,chonkie,markdown,0,1149.1,MB/s
+throughput,chonkie,markdown,1,1151.51,MB/s
+throughput,chonkie,markdown,2,1150.44,MB/s
+throughput,chonkie,markdown,3,1155.17,MB/s
+throughput,chonkie,markdown,4,1156.24,MB/s
+throughput,chonkie,markdown,5,1153.5,MB/s
+throughput,chonkie,markdown,6,1153.35,MB/s
+throughput,chonkie,markdown,7,1154.73,MB/s
+throughput,chonkie,markdown,8,1151.67,MB/s
+throughput,chonkie,markdown,9,1153.42,MB/s
+throughput,chonkie,markdown,10,1153.45,MB/s
+throughput,chonkie,markdown,11,1151.73,MB/s
+throughput,chonkie,markdown,12,1153.72,MB/s
+throughput,chonkie,markdown,13,1154.49,MB/s
+throughput,chonkie,markdown,14,1156.32,MB/s
+throughput,chonkie,english,0,1300.72,MB/s
+throughput,chonkie,english,1,1294.93,MB/s
+throughput,chonkie,english,2,1289.56,MB/s
+throughput,chonkie,english,3,1302.14,MB/s
+throughput,chonkie,english,4,1290.1,MB/s
+throughput,chonkie,english,5,1297.09,MB/s
+throughput,chonkie,english,6,1297.19,MB/s
+throughput,chonkie,english,7,1297.38,MB/s
+throughput,chonkie,english,8,1297.08,MB/s
+throughput,chonkie,english,9,1292.38,MB/s
+throughput,chonkie,english,10,1294.13,MB/s
+throughput,chonkie,english,11,1293.45,MB/s
+throughput,chonkie,english,12,1297.74,MB/s
+throughput,chonkie,english,13,1296.83,MB/s
+throughput,chonkie,english,14,1296.46,MB/s
+peak memory added by split,fast-text-splitter,code,0,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,1,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,2,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,3,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,4,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,5,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,6,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,7,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,8,1.35938,MiB
+peak memory added by split,fast-text-splitter,code,9,1.35938,MiB
+peak memory of process,fast-text-splitter,code,0,27.9805,MiB
+peak memory of process,fast-text-splitter,code,1,27.7969,MiB
+peak memory of process,fast-text-splitter,code,2,27.9219,MiB
+peak memory of process,fast-text-splitter,code,3,27.9258,MiB
+peak memory of process,fast-text-splitter,code,4,27.9648,MiB
+peak memory of process,fast-text-splitter,code,5,28.082,MiB
+peak memory of process,fast-text-splitter,code,6,27.9219,MiB
+peak memory of process,fast-text-splitter,code,7,27.8789,MiB
+peak memory of process,fast-text-splitter,code,8,27.9844,MiB
+peak memory of process,fast-text-splitter,code,9,27.9648,MiB
+peak memory added by split,semantic-text-splitter,code,0,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,1,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,2,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,3,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,4,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,5,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,6,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,7,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,8,1.40625,MiB
+peak memory added by split,semantic-text-splitter,code,9,1.40625,MiB
+peak memory of process,semantic-text-splitter,code,0,31.1172,MiB
+peak memory of process,semantic-text-splitter,code,1,31.2422,MiB
+peak memory of process,semantic-text-splitter,code,2,31.3555,MiB
+peak memory of process,semantic-text-splitter,code,3,31.2773,MiB
+peak memory of process,semantic-text-splitter,code,4,31.3438,MiB
+peak memory of process,semantic-text-splitter,code,5,31.2422,MiB
+peak memory of process,semantic-text-splitter,code,6,31.3555,MiB
+peak memory of process,semantic-text-splitter,code,7,31.2734,MiB
+peak memory of process,semantic-text-splitter,code,8,31.2695,MiB
+peak memory of process,semantic-text-splitter,code,9,31.207,MiB
+peak memory added by split,semantic-text-splitter,english,0,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,1,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,2,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,3,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,4,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,5,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,6,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,7,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,8,2.03516,MiB
+peak memory added by split,semantic-text-splitter,english,9,2.03516,MiB
+peak memory of process,semantic-text-splitter,english,0,32.0703,MiB
+peak memory of process,semantic-text-splitter,english,1,32.1875,MiB
+peak memory of process,semantic-text-splitter,english,2,32.1055,MiB
+peak memory of process,semantic-text-splitter,english,3,32.0117,MiB
+peak memory of process,semantic-text-splitter,english,4,32.1836,MiB
+peak memory of process,semantic-text-splitter,english,5,32.043,MiB
+peak memory of process,semantic-text-splitter,english,6,32.1445,MiB
+peak memory of process,semantic-text-splitter,english,7,32.0898,MiB
+peak memory of process,semantic-text-splitter,english,8,32.1172,MiB
+peak memory of process,semantic-text-splitter,english,9,32.0586,MiB
 peak memory added by split,chonkie,code,0,1.78125,MiB
 peak memory added by split,chonkie,code,1,1.78125,MiB
 peak memory added by split,chonkie,code,2,1.78125,MiB
@@ -249,276 +369,196 @@ peak memory added by split,chonkie,code,6,1.78125,MiB
 peak memory added by split,chonkie,code,7,1.78125,MiB
 peak memory added by split,chonkie,code,8,1.78125,MiB
 peak memory added by split,chonkie,code,9,1.78125,MiB
-peak memory of process,chonkie,code,0,24.4297,MiB
-peak memory of process,chonkie,code,1,24.5391,MiB
-peak memory of process,chonkie,code,2,24.5586,MiB
-peak memory of process,chonkie,code,3,24.5391,MiB
-peak memory of process,chonkie,code,4,24.5156,MiB
-peak memory of process,chonkie,code,5,24.375,MiB
-peak memory of process,chonkie,code,6,24.3906,MiB
-peak memory of process,chonkie,code,7,24.4219,MiB
-peak memory of process,chonkie,code,8,24.4336,MiB
-peak memory of process,chonkie,code,9,24.5469,MiB
-peak memory added by split,semantic-text-splitter,code,0,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,1,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,2,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,3,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,4,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,5,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,6,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,7,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,8,1.40234,MiB
-peak memory added by split,semantic-text-splitter,code,9,1.40234,MiB
-peak memory of process,semantic-text-splitter,code,0,27.0195,MiB
-peak memory of process,semantic-text-splitter,code,1,26.9688,MiB
-peak memory of process,semantic-text-splitter,code,2,27.0664,MiB
-peak memory of process,semantic-text-splitter,code,3,26.9102,MiB
-peak memory of process,semantic-text-splitter,code,4,26.918,MiB
-peak memory of process,semantic-text-splitter,code,5,26.8555,MiB
-peak memory of process,semantic-text-splitter,code,6,26.9336,MiB
-peak memory of process,semantic-text-splitter,code,7,26.918,MiB
-peak memory of process,semantic-text-splitter,code,8,26.8828,MiB
-peak memory of process,semantic-text-splitter,code,9,26.8516,MiB
-peak memory added by split,langchain,markdown,0,5.33203,MiB
-peak memory added by split,langchain,markdown,1,5.30859,MiB
-peak memory added by split,langchain,markdown,2,5.27734,MiB
-peak memory added by split,langchain,markdown,3,5.30078,MiB
-peak memory added by split,langchain,markdown,4,5.29297,MiB
-peak memory added by split,langchain,markdown,5,5.26172,MiB
-peak memory added by split,langchain,markdown,6,5.29297,MiB
-peak memory added by split,langchain,markdown,7,5.29297,MiB
-peak memory added by split,langchain,markdown,8,5.32812,MiB
-peak memory added by split,langchain,markdown,9,5.30078,MiB
-peak memory of process,langchain,markdown,0,62.9648,MiB
-peak memory of process,langchain,markdown,1,63.0234,MiB
-peak memory of process,langchain,markdown,2,63.0234,MiB
-peak memory of process,langchain,markdown,3,63.0312,MiB
-peak memory of process,langchain,markdown,4,62.9727,MiB
-peak memory of process,langchain,markdown,5,62.9648,MiB
-peak memory of process,langchain,markdown,6,62.8516,MiB
-peak memory of process,langchain,markdown,7,63.0273,MiB
-peak memory of process,langchain,markdown,8,63.1367,MiB
-peak memory of process,langchain,markdown,9,62.9883,MiB
-peak memory added by split,bloodsplit,markdown,0,13.125,MiB
-peak memory added by split,bloodsplit,markdown,1,13.3164,MiB
-peak memory added by split,bloodsplit,markdown,2,13.125,MiB
-peak memory added by split,bloodsplit,markdown,3,13.0547,MiB
-peak memory added by split,bloodsplit,markdown,4,13.3164,MiB
-peak memory added by split,bloodsplit,markdown,5,12.9258,MiB
-peak memory added by split,bloodsplit,markdown,6,13.3242,MiB
-peak memory added by split,bloodsplit,markdown,7,13.2148,MiB
-peak memory added by split,bloodsplit,markdown,8,13.3242,MiB
-peak memory added by split,bloodsplit,markdown,9,13.25,MiB
-peak memory of process,bloodsplit,markdown,0,37.2227,MiB
-peak memory of process,bloodsplit,markdown,1,37.5508,MiB
-peak memory of process,bloodsplit,markdown,2,37.25,MiB
-peak memory of process,bloodsplit,markdown,3,37.25,MiB
-peak memory of process,bloodsplit,markdown,4,37.4883,MiB
-peak memory of process,bloodsplit,markdown,5,37.0664,MiB
-peak memory of process,bloodsplit,markdown,6,37.5156,MiB
-peak memory of process,bloodsplit,markdown,7,37.2969,MiB
-peak memory of process,bloodsplit,markdown,8,37.4648,MiB
-peak memory of process,bloodsplit,markdown,9,37.4727,MiB
-peak memory added by split,chonkie,markdown,0,2.73438,MiB
-peak memory added by split,chonkie,markdown,1,2.73438,MiB
-peak memory added by split,chonkie,markdown,2,2.73438,MiB
-peak memory added by split,chonkie,markdown,3,2.73438,MiB
-peak memory added by split,chonkie,markdown,4,2.73438,MiB
-peak memory added by split,chonkie,markdown,5,2.73438,MiB
-peak memory added by split,chonkie,markdown,6,2.73438,MiB
-peak memory added by split,chonkie,markdown,7,2.73438,MiB
-peak memory added by split,chonkie,markdown,8,2.73438,MiB
-peak memory added by split,chonkie,markdown,9,2.73438,MiB
-peak memory of process,chonkie,markdown,0,28.9297,MiB
-peak memory of process,chonkie,markdown,1,29.0586,MiB
-peak memory of process,chonkie,markdown,2,28.9336,MiB
-peak memory of process,chonkie,markdown,3,28.9492,MiB
-peak memory of process,chonkie,markdown,4,28.9805,MiB
-peak memory of process,chonkie,markdown,5,28.9141,MiB
-peak memory of process,chonkie,markdown,6,29.0391,MiB
-peak memory of process,chonkie,markdown,7,29.0117,MiB
-peak memory of process,chonkie,markdown,8,29.0078,MiB
-peak memory of process,chonkie,markdown,9,28.9414,MiB
-peak memory added by split,bloodsplit,code,0,7.80078,MiB
-peak memory added by split,bloodsplit,code,1,7.82422,MiB
-peak memory added by split,bloodsplit,code,2,7.73047,MiB
-peak memory added by split,bloodsplit,code,3,7.66016,MiB
-peak memory added by split,bloodsplit,code,4,7.69531,MiB
-peak memory added by split,bloodsplit,code,5,7.94922,MiB
-peak memory added by split,bloodsplit,code,6,7.82031,MiB
-peak memory added by split,bloodsplit,code,7,7.92188,MiB
-peak memory added by split,bloodsplit,code,8,7.81641,MiB
-peak memory added by split,bloodsplit,code,9,7.85938,MiB
-peak memory of process,bloodsplit,code,0,28.4375,MiB
-peak memory of process,bloodsplit,code,1,28.4766,MiB
-peak memory of process,bloodsplit,code,2,28.3906,MiB
-peak memory of process,bloodsplit,code,3,28.3789,MiB
-peak memory of process,bloodsplit,code,4,28.4141,MiB
-peak memory of process,bloodsplit,code,5,28.5039,MiB
-peak memory of process,bloodsplit,code,6,28.4492,MiB
-peak memory of process,bloodsplit,code,7,28.6016,MiB
-peak memory of process,bloodsplit,code,8,28.4648,MiB
-peak memory of process,bloodsplit,code,9,28.5273,MiB
-peak memory added by split,bloodsplit,persian,0,6.44922,MiB
-peak memory added by split,bloodsplit,persian,1,6.32031,MiB
-peak memory added by split,bloodsplit,persian,2,6.22266,MiB
-peak memory added by split,bloodsplit,persian,3,6.22266,MiB
-peak memory added by split,bloodsplit,persian,4,6.40625,MiB
-peak memory added by split,bloodsplit,persian,5,5.72266,MiB
-peak memory added by split,bloodsplit,persian,6,6.00391,MiB
-peak memory added by split,bloodsplit,persian,7,6.30469,MiB
-peak memory added by split,bloodsplit,persian,8,5.9375,MiB
-peak memory added by split,bloodsplit,persian,9,6.35156,MiB
-peak memory of process,bloodsplit,persian,0,27.1172,MiB
-peak memory of process,bloodsplit,persian,1,26.8711,MiB
-peak memory of process,bloodsplit,persian,2,26.8281,MiB
-peak memory of process,bloodsplit,persian,3,26.8867,MiB
-peak memory of process,bloodsplit,persian,4,27.0859,MiB
-peak memory of process,bloodsplit,persian,5,26.4023,MiB
-peak memory of process,bloodsplit,persian,6,26.5977,MiB
-peak memory of process,bloodsplit,persian,7,26.9805,MiB
-peak memory of process,bloodsplit,persian,8,26.5898,MiB
-peak memory of process,bloodsplit,persian,9,26.957,MiB
-peak memory added by split,chonkie,persian,0,2.21094,MiB
-peak memory added by split,chonkie,persian,1,2.21094,MiB
-peak memory added by split,chonkie,persian,2,2.21094,MiB
-peak memory added by split,chonkie,persian,3,2.21094,MiB
-peak memory added by split,chonkie,persian,4,2.21094,MiB
-peak memory added by split,chonkie,persian,5,2.21094,MiB
-peak memory added by split,chonkie,persian,6,2.21094,MiB
-peak memory added by split,chonkie,persian,7,2.21094,MiB
-peak memory added by split,chonkie,persian,8,2.21094,MiB
-peak memory added by split,chonkie,persian,9,2.21094,MiB
-peak memory of process,chonkie,persian,0,24.8828,MiB
-peak memory of process,chonkie,persian,1,25,MiB
-peak memory of process,chonkie,persian,2,24.8711,MiB
-peak memory of process,chonkie,persian,3,24.9414,MiB
-peak memory of process,chonkie,persian,4,24.8867,MiB
-peak memory of process,chonkie,persian,5,24.9102,MiB
-peak memory of process,chonkie,persian,6,24.8867,MiB
-peak memory of process,chonkie,persian,7,24.9375,MiB
-peak memory of process,chonkie,persian,8,24.9883,MiB
-peak memory of process,chonkie,persian,9,24.9336,MiB
-peak memory added by split,semantic-text-splitter,markdown,0,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,1,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,2,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,3,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,4,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,5,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,6,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,7,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,8,3.76172,MiB
-peak memory added by split,semantic-text-splitter,markdown,9,3.76172,MiB
-peak memory of process,semantic-text-splitter,markdown,0,32.7812,MiB
-peak memory of process,semantic-text-splitter,markdown,1,32.7891,MiB
-peak memory of process,semantic-text-splitter,markdown,2,32.7812,MiB
-peak memory of process,semantic-text-splitter,markdown,3,32.7852,MiB
-peak memory of process,semantic-text-splitter,markdown,4,32.7578,MiB
-peak memory of process,semantic-text-splitter,markdown,5,32.8828,MiB
-peak memory of process,semantic-text-splitter,markdown,6,32.8906,MiB
-peak memory of process,semantic-text-splitter,markdown,7,32.7109,MiB
-peak memory of process,semantic-text-splitter,markdown,8,32.8906,MiB
-peak memory of process,semantic-text-splitter,markdown,9,32.8359,MiB
-peak memory added by split,langchain,persian,0,2.22656,MiB
-peak memory added by split,langchain,persian,1,2.24609,MiB
-peak memory added by split,langchain,persian,2,2.22656,MiB
-peak memory added by split,langchain,persian,3,2.24609,MiB
-peak memory added by split,langchain,persian,4,2.22656,MiB
-peak memory added by split,langchain,persian,5,2.22656,MiB
-peak memory added by split,langchain,persian,6,2.24609,MiB
-peak memory added by split,langchain,persian,7,2.24609,MiB
-peak memory added by split,langchain,persian,8,2.22656,MiB
-peak memory added by split,langchain,persian,9,2.22656,MiB
-peak memory of process,langchain,persian,0,56.4219,MiB
-peak memory of process,langchain,persian,1,56.3672,MiB
-peak memory of process,langchain,persian,2,56.4922,MiB
-peak memory of process,langchain,persian,3,56.3984,MiB
-peak memory of process,langchain,persian,4,56.3672,MiB
-peak memory of process,langchain,persian,5,56.3047,MiB
-peak memory of process,langchain,persian,6,56.3828,MiB
-peak memory of process,langchain,persian,7,56.4258,MiB
-peak memory of process,langchain,persian,8,56.2891,MiB
-peak memory of process,langchain,persian,9,56.3633,MiB
-peak memory added by split,chonkie,english,0,1.66016,MiB
-peak memory added by split,chonkie,english,1,1.66016,MiB
-peak memory added by split,chonkie,english,2,1.66406,MiB
-peak memory added by split,chonkie,english,3,1.66016,MiB
-peak memory added by split,chonkie,english,4,1.66016,MiB
-peak memory added by split,chonkie,english,5,1.66016,MiB
-peak memory added by split,chonkie,english,6,1.66406,MiB
-peak memory added by split,chonkie,english,7,1.66016,MiB
-peak memory added by split,chonkie,english,8,1.66406,MiB
-peak memory added by split,chonkie,english,9,1.66016,MiB
-peak memory of process,chonkie,english,0,24.5938,MiB
-peak memory of process,chonkie,english,1,24.5859,MiB
-peak memory of process,chonkie,english,2,24.6836,MiB
-peak memory of process,chonkie,english,3,24.6367,MiB
-peak memory of process,chonkie,english,4,24.6992,MiB
-peak memory of process,chonkie,english,5,24.5234,MiB
-peak memory of process,chonkie,english,6,24.6016,MiB
-peak memory of process,chonkie,english,7,24.5312,MiB
-peak memory of process,chonkie,english,8,24.6055,MiB
-peak memory of process,chonkie,english,9,24.6953,MiB
-peak memory added by split,langchain,english,0,2.27344,MiB
-peak memory added by split,langchain,english,1,2.27344,MiB
-peak memory added by split,langchain,english,2,2.28125,MiB
-peak memory added by split,langchain,english,3,2.27344,MiB
-peak memory added by split,langchain,english,4,2.25781,MiB
-peak memory added by split,langchain,english,5,2.27344,MiB
-peak memory added by split,langchain,english,6,2.25781,MiB
-peak memory added by split,langchain,english,7,2.25781,MiB
-peak memory added by split,langchain,english,8,2.28516,MiB
-peak memory added by split,langchain,english,9,2.28516,MiB
-peak memory of process,langchain,english,0,56.668,MiB
-peak memory of process,langchain,english,1,56.6758,MiB
-peak memory of process,langchain,english,2,56.75,MiB
-peak memory of process,langchain,english,3,56.6602,MiB
-peak memory of process,langchain,english,4,56.5195,MiB
-peak memory of process,langchain,english,5,56.5391,MiB
-peak memory of process,langchain,english,6,56.6094,MiB
-peak memory of process,langchain,english,7,56.5898,MiB
-peak memory of process,langchain,english,8,56.7227,MiB
-peak memory of process,langchain,english,9,56.8281,MiB
-peak memory added by split,bloodsplit,english,0,5.05469,MiB
-peak memory added by split,bloodsplit,english,1,5.07422,MiB
-peak memory added by split,bloodsplit,english,2,5.32422,MiB
-peak memory added by split,bloodsplit,english,3,5.12891,MiB
-peak memory added by split,bloodsplit,english,4,5.0625,MiB
-peak memory added by split,bloodsplit,english,5,5.20312,MiB
-peak memory added by split,bloodsplit,english,6,5.125,MiB
-peak memory added by split,bloodsplit,english,7,5.20312,MiB
-peak memory added by split,bloodsplit,english,8,5.31641,MiB
-peak memory added by split,bloodsplit,english,9,5.05859,MiB
-peak memory of process,bloodsplit,english,0,25.8984,MiB
-peak memory of process,bloodsplit,english,1,25.8984,MiB
-peak memory of process,bloodsplit,english,2,26.0938,MiB
-peak memory of process,bloodsplit,english,3,26.0039,MiB
-peak memory of process,bloodsplit,english,4,25.9219,MiB
-peak memory of process,bloodsplit,english,5,26.0117,MiB
-peak memory of process,bloodsplit,english,6,26.0117,MiB
-peak memory of process,bloodsplit,english,7,26.1367,MiB
-peak memory of process,bloodsplit,english,8,26.1328,MiB
-peak memory of process,bloodsplit,english,9,25.9375,MiB
-peak memory added by split,langchain,code,0,2.83203,MiB
-peak memory added by split,langchain,code,1,2.81641,MiB
-peak memory added by split,langchain,code,2,2.81641,MiB
-peak memory added by split,langchain,code,3,2.82031,MiB
-peak memory added by split,langchain,code,4,2.85938,MiB
-peak memory added by split,langchain,code,5,2.81641,MiB
-peak memory added by split,langchain,code,6,2.79688,MiB
-peak memory added by split,langchain,code,7,2.79688,MiB
-peak memory added by split,langchain,code,8,2.79297,MiB
-peak memory added by split,langchain,code,9,2.79688,MiB
-peak memory of process,langchain,code,0,56.9609,MiB
-peak memory of process,langchain,code,1,56.9727,MiB
-peak memory of process,langchain,code,2,56.9062,MiB
-peak memory of process,langchain,code,3,56.957,MiB
-peak memory of process,langchain,code,4,56.9023,MiB
-peak memory of process,langchain,code,5,57.0117,MiB
-peak memory of process,langchain,code,6,56.8867,MiB
-peak memory of process,langchain,code,7,56.9453,MiB
-peak memory of process,langchain,code,8,56.9688,MiB
-peak memory of process,langchain,code,9,56.8281,MiB
+peak memory of process,chonkie,code,0,28.668,MiB
+peak memory of process,chonkie,code,1,28.6328,MiB
+peak memory of process,chonkie,code,2,28.7344,MiB
+peak memory of process,chonkie,code,3,28.6797,MiB
+peak memory of process,chonkie,code,4,28.7852,MiB
+peak memory of process,chonkie,code,5,28.7422,MiB
+peak memory of process,chonkie,code,6,28.8242,MiB
+peak memory of process,chonkie,code,7,28.8086,MiB
+peak memory of process,chonkie,code,8,28.793,MiB
+peak memory of process,chonkie,code,9,28.6758,MiB
+peak memory added by split,bloodsplit,english,0,3.30859,MiB
+peak memory added by split,bloodsplit,english,1,3.32031,MiB
+peak memory added by split,bloodsplit,english,2,3.32031,MiB
+peak memory added by split,bloodsplit,english,3,3.12891,MiB
+peak memory added by split,bloodsplit,english,4,3.24219,MiB
+peak memory added by split,bloodsplit,english,5,3.36328,MiB
+peak memory added by split,bloodsplit,english,6,3.39062,MiB
+peak memory added by split,bloodsplit,english,7,3.21094,MiB
+peak memory added by split,bloodsplit,english,8,3.18359,MiB
+peak memory added by split,bloodsplit,english,9,3.14062,MiB
+peak memory of process,bloodsplit,english,0,28.293,MiB
+peak memory of process,bloodsplit,english,1,28.3711,MiB
+peak memory of process,bloodsplit,english,2,28.457,MiB
+peak memory of process,bloodsplit,english,3,28.043,MiB
+peak memory of process,bloodsplit,english,4,28.3867,MiB
+peak memory of process,bloodsplit,english,5,28.3945,MiB
+peak memory of process,bloodsplit,english,6,28.3984,MiB
+peak memory of process,bloodsplit,english,7,28.2773,MiB
+peak memory of process,bloodsplit,english,8,28.1875,MiB
+peak memory of process,bloodsplit,english,9,28.2148,MiB
+peak memory added by split,semantic-text-splitter,markdown,0,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,1,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,2,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,3,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,4,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,5,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,6,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,7,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,8,3.75391,MiB
+peak memory added by split,semantic-text-splitter,markdown,9,3.75391,MiB
+peak memory of process,semantic-text-splitter,markdown,0,37.1094,MiB
+peak memory of process,semantic-text-splitter,markdown,1,37.1484,MiB
+peak memory of process,semantic-text-splitter,markdown,2,37.0977,MiB
+peak memory of process,semantic-text-splitter,markdown,3,37.2305,MiB
+peak memory of process,semantic-text-splitter,markdown,4,37.0898,MiB
+peak memory of process,semantic-text-splitter,markdown,5,37.1992,MiB
+peak memory of process,semantic-text-splitter,markdown,6,36.9727,MiB
+peak memory of process,semantic-text-splitter,markdown,7,37.0664,MiB
+peak memory of process,semantic-text-splitter,markdown,8,37.2305,MiB
+peak memory of process,semantic-text-splitter,markdown,9,37.0273,MiB
+peak memory added by split,fast-text-splitter,persian,0,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,1,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,2,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,3,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,4,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,5,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,6,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,7,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,8,1.29297,MiB
+peak memory added by split,fast-text-splitter,persian,9,1.29297,MiB
+peak memory of process,fast-text-splitter,persian,0,27.9102,MiB
+peak memory of process,fast-text-splitter,persian,1,27.875,MiB
+peak memory of process,fast-text-splitter,persian,2,27.7578,MiB
+peak memory of process,fast-text-splitter,persian,3,27.8242,MiB
+peak memory of process,fast-text-splitter,persian,4,27.9102,MiB
+peak memory of process,fast-text-splitter,persian,5,27.9062,MiB
+peak memory of process,fast-text-splitter,persian,6,27.7578,MiB
+peak memory of process,fast-text-splitter,persian,7,27.8711,MiB
+peak memory of process,fast-text-splitter,persian,8,27.9688,MiB
+peak memory of process,fast-text-splitter,persian,9,27.8594,MiB
+peak memory added by split,bloodsplit,code,0,5.20703,MiB
+peak memory added by split,bloodsplit,code,1,5.31641,MiB
+peak memory added by split,bloodsplit,code,2,5.19531,MiB
+peak memory added by split,bloodsplit,code,3,5.31641,MiB
+peak memory added by split,bloodsplit,code,4,5.31641,MiB
+peak memory added by split,bloodsplit,code,5,5.17969,MiB
+peak memory added by split,bloodsplit,code,6,5.20703,MiB
+peak memory added by split,bloodsplit,code,7,5.17969,MiB
+peak memory added by split,bloodsplit,code,8,5.21875,MiB
+peak memory added by split,bloodsplit,code,9,5.23828,MiB
+peak memory of process,bloodsplit,code,0,30.1055,MiB
+peak memory of process,bloodsplit,code,1,30.1484,MiB
+peak memory of process,bloodsplit,code,2,29.9141,MiB
+peak memory of process,bloodsplit,code,3,30.25,MiB
+peak memory of process,bloodsplit,code,4,30.1133,MiB
+peak memory of process,bloodsplit,code,5,30.0938,MiB
+peak memory of process,bloodsplit,code,6,30.0312,MiB
+peak memory of process,bloodsplit,code,7,30.0391,MiB
+peak memory of process,bloodsplit,code,8,30.0859,MiB
+peak memory of process,bloodsplit,code,9,30.0117,MiB
+peak memory added by split,bloodsplit,persian,0,4.36328,MiB
+peak memory added by split,bloodsplit,persian,1,4.44531,MiB
+peak memory added by split,bloodsplit,persian,2,4.37109,MiB
+peak memory added by split,bloodsplit,persian,3,4.44531,MiB
+peak memory added by split,bloodsplit,persian,4,4.14453,MiB
+peak memory added by split,bloodsplit,persian,5,4.34766,MiB
+peak memory added by split,bloodsplit,persian,6,4.26562,MiB
+peak memory added by split,bloodsplit,persian,7,4.29688,MiB
+peak memory added by split,bloodsplit,persian,8,4.23828,MiB
+peak memory added by split,bloodsplit,persian,9,4.23047,MiB
+peak memory of process,bloodsplit,persian,0,29.082,MiB
+peak memory of process,bloodsplit,persian,1,29.2656,MiB
+peak memory of process,bloodsplit,persian,2,29.1172,MiB
+peak memory of process,bloodsplit,persian,3,29.207,MiB
+peak memory of process,bloodsplit,persian,4,28.9609,MiB
+peak memory of process,bloodsplit,persian,5,29.1406,MiB
+peak memory of process,bloodsplit,persian,6,28.918,MiB
+peak memory of process,bloodsplit,persian,7,29.1055,MiB
+peak memory of process,bloodsplit,persian,8,29.0586,MiB
+peak memory of process,bloodsplit,persian,9,29.0625,MiB
+peak memory added by split,fast-text-splitter,markdown,0,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,1,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,2,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,3,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,4,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,5,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,6,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,7,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,8,2.53906,MiB
+peak memory added by split,fast-text-splitter,markdown,9,2.53906,MiB
+peak memory of process,fast-text-splitter,markdown,0,32.5547,MiB
+peak memory of process,fast-text-splitter,markdown,1,32.6836,MiB
+peak memory of process,fast-text-splitter,markdown,2,32.6094,MiB
+peak memory of process,fast-text-splitter,markdown,3,32.6133,MiB
+peak memory of process,fast-text-splitter,markdown,4,32.6289,MiB
+peak memory of process,fast-text-splitter,markdown,5,32.7031,MiB
+peak memory of process,fast-text-splitter,markdown,6,32.5508,MiB
+peak memory of process,fast-text-splitter,markdown,7,32.5547,MiB
+peak memory of process,fast-text-splitter,markdown,8,32.6484,MiB
+peak memory of process,fast-text-splitter,markdown,9,32.6797,MiB
+peak memory added by split,langchain,markdown,0,6.10547,MiB
+peak memory added by split,langchain,markdown,1,6.10547,MiB
+peak memory added by split,langchain,markdown,2,6.10547,MiB
+peak memory added by split,langchain,markdown,3,6.10938,MiB
+peak memory added by split,langchain,markdown,4,6.10938,MiB
+peak memory added by split,langchain,markdown,5,6.10547,MiB
+peak memory added by split,langchain,markdown,6,6.10547,MiB
+peak memory added by split,langchain,markdown,7,6.10547,MiB
+peak memory added by split,langchain,markdown,8,6.10938,MiB
+peak memory added by split,langchain,markdown,9,6.10547,MiB
+peak memory of process,langchain,markdown,0,62.582,MiB
+peak memory of process,langchain,markdown,1,62.5586,MiB
+peak memory of process,langchain,markdown,2,62.5508,MiB
+peak memory of process,langchain,markdown,3,62.6211,MiB
+peak memory of process,langchain,markdown,4,62.5859,MiB
+peak memory of process,langchain,markdown,5,62.4844,MiB
+peak memory of process,langchain,markdown,6,62.5938,MiB
+peak memory of process,langchain,markdown,7,62.6172,MiB
+peak memory of process,langchain,markdown,8,62.6914,MiB
+peak memory of process,langchain,markdown,9,62.5234,MiB
+peak memory added by split,langchain,persian,0,2.65625,MiB
+peak memory added by split,langchain,persian,1,2.65234,MiB
+peak memory added by split,langchain,persian,2,2.65234,MiB
+peak memory added by split,langchain,persian,3,2.65234,MiB
+peak memory added by split,langchain,persian,4,2.65234,MiB
+peak memory added by split,langchain,persian,5,2.65625,MiB
+peak memory added by split,langchain,persian,6,2.65625,MiB
+peak memory added by split,langchain,persian,7,2.65234,MiB
+peak memory added by split,langchain,persian,8,2.65625,MiB
+peak memory added by split,langchain,persian,9,2.65234,MiB
+peak memory of process,langchain,persian,0,55.4609,MiB
+peak memory of process,langchain,persian,1,55.5859,MiB
+peak memory of process,langchain,persian,2,55.4883,MiB
+peak memory of process,langchain,persian,3,55.5508,MiB
+peak memory of process,langchain,persian,4,55.4609,MiB
+peak memory of process,langchain,persian,5,55.7305,MiB
+peak memory of process,langchain,persian,6,55.5547,MiB
+peak memory of process,langchain,persian,7,55.4453,MiB
+peak memory of process,langchain,persian,8,55.6016,MiB
+peak memory of process,langchain,persian,9,55.5078,MiB
+peak memory added by split,langchain,english,0,3.01953,MiB
+peak memory added by split,langchain,english,1,3.01953,MiB
+peak memory added by split,langchain,english,2,3.01953,MiB
+peak memory added by split,langchain,english,3,3.02344,MiB
+peak memory added by split,langchain,english,4,3.01953,MiB
+peak memory added by split,langchain,english,5,3.01953,MiB
+peak memory added by split,langchain,english,6,3.01953,MiB
+peak memory added by split,langchain,english,7,3.01953,MiB
+peak memory added by split,langchain,english,8,3.01953,MiB
+peak memory added by split,langchain,english,9,3.01953,MiB
+peak memory of process,langchain,english,0,56.1016,MiB
+peak memory of process,langchain,english,1,56.2461,MiB
+peak memory of process,langchain,english,2,56.1992,MiB
+peak memory of process,langchain,english,3,56.2461,MiB
+peak memory of process,langchain,english,4,56.0938,MiB
+peak memory of process,langchain,english,5,56.3086,MiB
+peak memory of process,langchain,english,6,56.2188,MiB
+peak memory of process,langchain,english,7,56.1914,MiB
+peak memory of process,langchain,english,8,56.2383,MiB
+peak memory of process,langchain,english,9,56.1719,MiB
 peak memory added by split,semantic-text-splitter,persian,0,2.29297,MiB
 peak memory added by split,semantic-text-splitter,persian,1,2.29297,MiB
 peak memory added by split,semantic-text-splitter,persian,2,2.29297,MiB
@@ -529,208 +569,378 @@ peak memory added by split,semantic-text-splitter,persian,6,2.29297,MiB
 peak memory added by split,semantic-text-splitter,persian,7,2.29297,MiB
 peak memory added by split,semantic-text-splitter,persian,8,2.29297,MiB
 peak memory added by split,semantic-text-splitter,persian,9,2.29297,MiB
-peak memory of process,semantic-text-splitter,persian,0,27.8672,MiB
-peak memory of process,semantic-text-splitter,persian,1,27.6875,MiB
-peak memory of process,semantic-text-splitter,persian,2,27.7656,MiB
-peak memory of process,semantic-text-splitter,persian,3,27.8086,MiB
-peak memory of process,semantic-text-splitter,persian,4,27.7578,MiB
-peak memory of process,semantic-text-splitter,persian,5,27.8945,MiB
-peak memory of process,semantic-text-splitter,persian,6,27.6914,MiB
-peak memory of process,semantic-text-splitter,persian,7,27.7656,MiB
-peak memory of process,semantic-text-splitter,persian,8,27.875,MiB
-peak memory of process,semantic-text-splitter,persian,9,27.9648,MiB
-peak memory added by split,semantic-text-splitter,english,0,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,1,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,2,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,3,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,4,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,5,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,6,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,7,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,8,2.02734,MiB
-peak memory added by split,semantic-text-splitter,english,9,2.02734,MiB
-peak memory of process,semantic-text-splitter,english,0,27.9297,MiB
-peak memory of process,semantic-text-splitter,english,1,27.8633,MiB
-peak memory of process,semantic-text-splitter,english,2,27.7109,MiB
-peak memory of process,semantic-text-splitter,english,3,27.8633,MiB
-peak memory of process,semantic-text-splitter,english,4,27.8164,MiB
-peak memory of process,semantic-text-splitter,english,5,27.8203,MiB
-peak memory of process,semantic-text-splitter,english,6,27.875,MiB
-peak memory of process,semantic-text-splitter,english,7,27.9258,MiB
-peak memory of process,semantic-text-splitter,english,8,27.8242,MiB
-peak memory of process,semantic-text-splitter,english,9,27.8008,MiB
-import time,bloodsplit,,0,1.31248,ms
-import time,bloodsplit,,1,1.2769,ms
-import time,bloodsplit,,2,1.21092,ms
-import time,bloodsplit,,3,1.25789,ms
-import time,bloodsplit,,4,1.28489,ms
-import time,bloodsplit,,5,1.23837,ms
-import time,bloodsplit,,6,1.20166,ms
-import time,bloodsplit,,7,1.40515,ms
-import time,bloodsplit,,8,1.25363,ms
-import time,bloodsplit,,9,1.18992,ms
-import time,langchain,,0,454.012,ms
-import time,langchain,,1,464.443,ms
-import time,langchain,,2,454.243,ms
-import time,langchain,,3,437.685,ms
-import time,langchain,,4,459.656,ms
-import time,langchain,,5,457.547,ms
-import time,langchain,,6,454.921,ms
-import time,langchain,,7,460.786,ms
-import time,langchain,,8,448.905,ms
-import time,langchain,,9,448.175,ms
-import time,chonkie,,0,0.883267,ms
-import time,chonkie,,1,0.844874,ms
-import time,chonkie,,2,0.793788,ms
-import time,chonkie,,3,0.798337,ms
-import time,chonkie,,4,0.770484,ms
-import time,chonkie,,5,0.818825,ms
-import time,chonkie,,6,0.796974,ms
-import time,chonkie,,7,0.829285,ms
-import time,chonkie,,8,0.754123,ms
-import time,chonkie,,9,0.745767,ms
-import time,semantic-text-splitter,,0,1.02789,ms
-import time,semantic-text-splitter,,1,1.00583,ms
-import time,semantic-text-splitter,,2,1.12026,ms
-import time,semantic-text-splitter,,3,0.964941,ms
-import time,semantic-text-splitter,,4,1.0547,ms
-import time,semantic-text-splitter,,5,0.986521,ms
-import time,semantic-text-splitter,,6,0.952167,ms
-import time,semantic-text-splitter,,7,1.10384,ms
-import time,semantic-text-splitter,,8,0.972285,ms
-import time,semantic-text-splitter,,9,0.96948,ms
-call: bare C call into the library,bloodsplit,,0,129.47,ns
-call: bare C call into the library,bloodsplit,,1,136.982,ns
-call: bare C call into the library,bloodsplit,,2,135.741,ns
-call: bare C call into the library,bloodsplit,,3,137.791,ns
-call: bare C call into the library,bloodsplit,,4,138.443,ns
-call: bare C call into the library,bloodsplit,,5,141.412,ns
-call: bare C call into the library,bloodsplit,,6,138.344,ns
-call: bare C call into the library,bloodsplit,,7,138.426,ns
-call: bare C call into the library,bloodsplit,,8,139.253,ns
-call: bare C call into the library,bloodsplit,,9,142.994,ns
-call: bare C call into the library,bloodsplit,,10,136.299,ns
-call: bare C call into the library,bloodsplit,,11,137.488,ns
-call: bare C call into the library,bloodsplit,,12,142.844,ns
-call: bare C call into the library,bloodsplit,,13,137.025,ns
-call: bare C call into the library,bloodsplit,,14,135.81,ns
-"call: split_text, 0 characters",bloodsplit,,0,3424.93,ns
-"call: split_text, 0 characters",bloodsplit,,1,3478.19,ns
-"call: split_text, 0 characters",bloodsplit,,2,3484.64,ns
-"call: split_text, 0 characters",bloodsplit,,3,3482.07,ns
-"call: split_text, 0 characters",bloodsplit,,4,3502.98,ns
-"call: split_text, 0 characters",bloodsplit,,5,3498,ns
-"call: split_text, 0 characters",bloodsplit,,6,3472.94,ns
-"call: split_text, 0 characters",bloodsplit,,7,3527.06,ns
-"call: split_text, 0 characters",bloodsplit,,8,3512.93,ns
-"call: split_text, 0 characters",bloodsplit,,9,3548.08,ns
-"call: split_text, 0 characters",bloodsplit,,10,3527.82,ns
-"call: split_text, 0 characters",bloodsplit,,11,3614.67,ns
-"call: split_text, 0 characters",bloodsplit,,12,3478.35,ns
-"call: split_text, 0 characters",bloodsplit,,13,3437.18,ns
-"call: split_text, 0 characters",bloodsplit,,14,3429.39,ns
-"call: split_text, 0 characters",langchain,,0,1808.86,ns
-"call: split_text, 0 characters",langchain,,1,1816.87,ns
-"call: split_text, 0 characters",langchain,,2,1814.01,ns
-"call: split_text, 0 characters",langchain,,3,1825.08,ns
-"call: split_text, 0 characters",langchain,,4,1810.21,ns
-"call: split_text, 0 characters",langchain,,5,1810.33,ns
-"call: split_text, 0 characters",langchain,,6,1808.33,ns
-"call: split_text, 0 characters",langchain,,7,1808.84,ns
-"call: split_text, 0 characters",langchain,,8,1809.64,ns
-"call: split_text, 0 characters",langchain,,9,1805.63,ns
-"call: split_text, 0 characters",langchain,,10,1805.26,ns
-"call: split_text, 0 characters",langchain,,11,1808.22,ns
-"call: split_text, 0 characters",langchain,,12,1823.85,ns
-"call: split_text, 0 characters",langchain,,13,1834.24,ns
-"call: split_text, 0 characters",langchain,,14,1837.78,ns
-"call: split_text, 100 characters",bloodsplit,,0,4113.25,ns
-"call: split_text, 100 characters",bloodsplit,,1,4216.29,ns
-"call: split_text, 100 characters",bloodsplit,,2,4150.24,ns
-"call: split_text, 100 characters",bloodsplit,,3,4058.34,ns
-"call: split_text, 100 characters",bloodsplit,,4,4082.57,ns
-"call: split_text, 100 characters",bloodsplit,,5,4096.14,ns
-"call: split_text, 100 characters",bloodsplit,,6,4088.08,ns
-"call: split_text, 100 characters",bloodsplit,,7,4066.53,ns
-"call: split_text, 100 characters",bloodsplit,,8,4066.7,ns
-"call: split_text, 100 characters",bloodsplit,,9,4079.94,ns
-"call: split_text, 100 characters",bloodsplit,,10,3909.94,ns
-"call: split_text, 100 characters",bloodsplit,,11,3929.9,ns
-"call: split_text, 100 characters",bloodsplit,,12,3967.27,ns
-"call: split_text, 100 characters",bloodsplit,,13,3940.85,ns
-"call: split_text, 100 characters",bloodsplit,,14,3956.79,ns
-"call: split_text, 100 characters",langchain,,0,2537.05,ns
-"call: split_text, 100 characters",langchain,,1,2537.55,ns
-"call: split_text, 100 characters",langchain,,2,2545.42,ns
-"call: split_text, 100 characters",langchain,,3,2557.14,ns
-"call: split_text, 100 characters",langchain,,4,2555.29,ns
-"call: split_text, 100 characters",langchain,,5,2560.8,ns
-"call: split_text, 100 characters",langchain,,6,2553.77,ns
-"call: split_text, 100 characters",langchain,,7,2559.44,ns
-"call: split_text, 100 characters",langchain,,8,2550,ns
-"call: split_text, 100 characters",langchain,,9,2560.41,ns
-"call: split_text, 100 characters",langchain,,10,2557.76,ns
-"call: split_text, 100 characters",langchain,,11,2558.62,ns
-"call: split_text, 100 characters",langchain,,12,2553.88,ns
-"call: split_text, 100 characters",langchain,,13,2602.51,ns
-"call: split_text, 100 characters",langchain,,14,2550.79,ns
-"call: split_text, 1000 characters",bloodsplit,,0,5621.98,ns
-"call: split_text, 1000 characters",bloodsplit,,1,5585.79,ns
-"call: split_text, 1000 characters",bloodsplit,,2,5662.52,ns
-"call: split_text, 1000 characters",bloodsplit,,3,5635.92,ns
-"call: split_text, 1000 characters",bloodsplit,,4,5615.26,ns
-"call: split_text, 1000 characters",bloodsplit,,5,5621.78,ns
-"call: split_text, 1000 characters",bloodsplit,,6,5598.91,ns
-"call: split_text, 1000 characters",bloodsplit,,7,5600.78,ns
-"call: split_text, 1000 characters",bloodsplit,,8,5614.51,ns
-"call: split_text, 1000 characters",bloodsplit,,9,5607.57,ns
-"call: split_text, 1000 characters",bloodsplit,,10,5614.74,ns
-"call: split_text, 1000 characters",bloodsplit,,11,5590.08,ns
-"call: split_text, 1000 characters",bloodsplit,,12,5599.08,ns
-"call: split_text, 1000 characters",bloodsplit,,13,5599.77,ns
-"call: split_text, 1000 characters",bloodsplit,,14,5604.62,ns
-"call: split_text, 1000 characters",langchain,,0,5690.69,ns
-"call: split_text, 1000 characters",langchain,,1,5558.89,ns
-"call: split_text, 1000 characters",langchain,,2,5555.22,ns
-"call: split_text, 1000 characters",langchain,,3,5562.77,ns
-"call: split_text, 1000 characters",langchain,,4,5549.55,ns
-"call: split_text, 1000 characters",langchain,,5,5559.73,ns
-"call: split_text, 1000 characters",langchain,,6,5568.77,ns
-"call: split_text, 1000 characters",langchain,,7,5573.17,ns
-"call: split_text, 1000 characters",langchain,,8,5561.97,ns
-"call: split_text, 1000 characters",langchain,,9,5547.92,ns
-"call: split_text, 1000 characters",langchain,,10,5568.18,ns
-"call: split_text, 1000 characters",langchain,,11,5558.44,ns
-"call: split_text, 1000 characters",langchain,,12,5560.46,ns
-"call: split_text, 1000 characters",langchain,,13,5556.12,ns
-"call: split_text, 1000 characters",langchain,,14,5613.64,ns
-"call: split_text, 10000 characters",bloodsplit,,0,20388.8,ns
-"call: split_text, 10000 characters",bloodsplit,,1,20393.9,ns
-"call: split_text, 10000 characters",bloodsplit,,2,20436.1,ns
-"call: split_text, 10000 characters",bloodsplit,,3,20331.7,ns
-"call: split_text, 10000 characters",bloodsplit,,4,20329.9,ns
-"call: split_text, 10000 characters",bloodsplit,,5,20356.7,ns
-"call: split_text, 10000 characters",bloodsplit,,6,20586.5,ns
-"call: split_text, 10000 characters",bloodsplit,,7,20450.3,ns
-"call: split_text, 10000 characters",bloodsplit,,8,20394,ns
-"call: split_text, 10000 characters",bloodsplit,,9,20354.1,ns
-"call: split_text, 10000 characters",bloodsplit,,10,20383.9,ns
-"call: split_text, 10000 characters",bloodsplit,,11,20384.6,ns
-"call: split_text, 10000 characters",bloodsplit,,12,20362.6,ns
-"call: split_text, 10000 characters",bloodsplit,,13,20397.5,ns
-"call: split_text, 10000 characters",bloodsplit,,14,20359.8,ns
-"call: split_text, 10000 characters",langchain,,0,43586.2,ns
-"call: split_text, 10000 characters",langchain,,1,43677.7,ns
-"call: split_text, 10000 characters",langchain,,2,43608.3,ns
-"call: split_text, 10000 characters",langchain,,3,43466.1,ns
-"call: split_text, 10000 characters",langchain,,4,43440.3,ns
-"call: split_text, 10000 characters",langchain,,5,43099.3,ns
-"call: split_text, 10000 characters",langchain,,6,43314.2,ns
-"call: split_text, 10000 characters",langchain,,7,43608.6,ns
-"call: split_text, 10000 characters",langchain,,8,43575.4,ns
-"call: split_text, 10000 characters",langchain,,9,43571.2,ns
-"call: split_text, 10000 characters",langchain,,10,43572.2,ns
-"call: split_text, 10000 characters",langchain,,11,43475,ns
-"call: split_text, 10000 characters",langchain,,12,43580.9,ns
-"call: split_text, 10000 characters",langchain,,13,43467.2,ns
-"call: split_text, 10000 characters",langchain,,14,43153,ns
+peak memory of process,semantic-text-splitter,persian,0,32.0234,MiB
+peak memory of process,semantic-text-splitter,persian,1,32.1367,MiB
+peak memory of process,semantic-text-splitter,persian,2,32,MiB
+peak memory of process,semantic-text-splitter,persian,3,32.1289,MiB
+peak memory of process,semantic-text-splitter,persian,4,32,MiB
+peak memory of process,semantic-text-splitter,persian,5,32.1172,MiB
+peak memory of process,semantic-text-splitter,persian,6,32.1406,MiB
+peak memory of process,semantic-text-splitter,persian,7,32.1094,MiB
+peak memory of process,semantic-text-splitter,persian,8,32.1484,MiB
+peak memory of process,semantic-text-splitter,persian,9,32.0625,MiB
+peak memory added by split,langchain,code,0,3.57812,MiB
+peak memory added by split,langchain,code,1,3.57031,MiB
+peak memory added by split,langchain,code,2,3.57812,MiB
+peak memory added by split,langchain,code,3,3.57812,MiB
+peak memory added by split,langchain,code,4,3.57422,MiB
+peak memory added by split,langchain,code,5,3.57031,MiB
+peak memory added by split,langchain,code,6,3.57422,MiB
+peak memory added by split,langchain,code,7,3.57422,MiB
+peak memory added by split,langchain,code,8,3.57031,MiB
+peak memory added by split,langchain,code,9,3.57812,MiB
+peak memory of process,langchain,code,0,56.5195,MiB
+peak memory of process,langchain,code,1,56.6055,MiB
+peak memory of process,langchain,code,2,56.5273,MiB
+peak memory of process,langchain,code,3,56.4844,MiB
+peak memory of process,langchain,code,4,56.5195,MiB
+peak memory of process,langchain,code,5,56.5586,MiB
+peak memory of process,langchain,code,6,56.5586,MiB
+peak memory of process,langchain,code,7,56.418,MiB
+peak memory of process,langchain,code,8,56.5664,MiB
+peak memory of process,langchain,code,9,56.5977,MiB
+peak memory added by split,chonkie,persian,0,2.21484,MiB
+peak memory added by split,chonkie,persian,1,2.21484,MiB
+peak memory added by split,chonkie,persian,2,2.21484,MiB
+peak memory added by split,chonkie,persian,3,2.21484,MiB
+peak memory added by split,chonkie,persian,4,2.21484,MiB
+peak memory added by split,chonkie,persian,5,2.21484,MiB
+peak memory added by split,chonkie,persian,6,2.21484,MiB
+peak memory added by split,chonkie,persian,7,2.21484,MiB
+peak memory added by split,chonkie,persian,8,2.21484,MiB
+peak memory added by split,chonkie,persian,9,2.21484,MiB
+peak memory of process,chonkie,persian,0,29.207,MiB
+peak memory of process,chonkie,persian,1,29.2109,MiB
+peak memory of process,chonkie,persian,2,29.1328,MiB
+peak memory of process,chonkie,persian,3,29.1602,MiB
+peak memory of process,chonkie,persian,4,29.0312,MiB
+peak memory of process,chonkie,persian,5,29.0742,MiB
+peak memory of process,chonkie,persian,6,29.1562,MiB
+peak memory of process,chonkie,persian,7,29.0664,MiB
+peak memory of process,chonkie,persian,8,29.1953,MiB
+peak memory of process,chonkie,persian,9,29.1445,MiB
+peak memory added by split,fast-text-splitter,english,0,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,1,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,2,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,3,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,4,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,5,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,6,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,7,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,8,1.26172,MiB
+peak memory added by split,fast-text-splitter,english,9,1.26172,MiB
+peak memory of process,fast-text-splitter,english,0,28.1289,MiB
+peak memory of process,fast-text-splitter,english,1,28.0391,MiB
+peak memory of process,fast-text-splitter,english,2,28.1172,MiB
+peak memory of process,fast-text-splitter,english,3,28.0898,MiB
+peak memory of process,fast-text-splitter,english,4,27.9297,MiB
+peak memory of process,fast-text-splitter,english,5,28.1445,MiB
+peak memory of process,fast-text-splitter,english,6,28.1914,MiB
+peak memory of process,fast-text-splitter,english,7,28.0742,MiB
+peak memory of process,fast-text-splitter,english,8,28.0977,MiB
+peak memory of process,fast-text-splitter,english,9,28.1016,MiB
+peak memory added by split,bloodsplit,markdown,0,6.19531,MiB
+peak memory added by split,bloodsplit,markdown,1,6.19141,MiB
+peak memory added by split,bloodsplit,markdown,2,6.0625,MiB
+peak memory added by split,bloodsplit,markdown,3,6.03516,MiB
+peak memory added by split,bloodsplit,markdown,4,6.01562,MiB
+peak memory added by split,bloodsplit,markdown,5,6.12891,MiB
+peak memory added by split,bloodsplit,markdown,6,6.19531,MiB
+peak memory added by split,bloodsplit,markdown,7,6.19141,MiB
+peak memory added by split,bloodsplit,markdown,8,6.19141,MiB
+peak memory added by split,bloodsplit,markdown,9,6.09766,MiB
+peak memory of process,bloodsplit,markdown,0,34.625,MiB
+peak memory of process,bloodsplit,markdown,1,34.6289,MiB
+peak memory of process,bloodsplit,markdown,2,34.3555,MiB
+peak memory of process,bloodsplit,markdown,3,34.3555,MiB
+peak memory of process,bloodsplit,markdown,4,34.375,MiB
+peak memory of process,bloodsplit,markdown,5,34.5,MiB
+peak memory of process,bloodsplit,markdown,6,34.6367,MiB
+peak memory of process,bloodsplit,markdown,7,34.4531,MiB
+peak memory of process,bloodsplit,markdown,8,34.4375,MiB
+peak memory of process,bloodsplit,markdown,9,34.4609,MiB
+peak memory added by split,chonkie,markdown,0,2.73438,MiB
+peak memory added by split,chonkie,markdown,1,2.73438,MiB
+peak memory added by split,chonkie,markdown,2,2.73438,MiB
+peak memory added by split,chonkie,markdown,3,2.73438,MiB
+peak memory added by split,chonkie,markdown,4,2.73438,MiB
+peak memory added by split,chonkie,markdown,5,2.73438,MiB
+peak memory added by split,chonkie,markdown,6,2.73438,MiB
+peak memory added by split,chonkie,markdown,7,2.73438,MiB
+peak memory added by split,chonkie,markdown,8,2.73438,MiB
+peak memory added by split,chonkie,markdown,9,2.73438,MiB
+peak memory of process,chonkie,markdown,0,33.2344,MiB
+peak memory of process,chonkie,markdown,1,33.2383,MiB
+peak memory of process,chonkie,markdown,2,33.2852,MiB
+peak memory of process,chonkie,markdown,3,33.2031,MiB
+peak memory of process,chonkie,markdown,4,33.2344,MiB
+peak memory of process,chonkie,markdown,5,33.3203,MiB
+peak memory of process,chonkie,markdown,6,33.2617,MiB
+peak memory of process,chonkie,markdown,7,33.2422,MiB
+peak memory of process,chonkie,markdown,8,33.3398,MiB
+peak memory of process,chonkie,markdown,9,33.2734,MiB
+peak memory added by split,chonkie,english,0,1.66016,MiB
+peak memory added by split,chonkie,english,1,1.66016,MiB
+peak memory added by split,chonkie,english,2,1.66016,MiB
+peak memory added by split,chonkie,english,3,1.66016,MiB
+peak memory added by split,chonkie,english,4,1.66016,MiB
+peak memory added by split,chonkie,english,5,1.66016,MiB
+peak memory added by split,chonkie,english,6,1.66016,MiB
+peak memory added by split,chonkie,english,7,1.66016,MiB
+peak memory added by split,chonkie,english,8,1.66016,MiB
+peak memory added by split,chonkie,english,9,1.66016,MiB
+peak memory of process,chonkie,english,0,28.875,MiB
+peak memory of process,chonkie,english,1,28.8047,MiB
+peak memory of process,chonkie,english,2,28.9336,MiB
+peak memory of process,chonkie,english,3,28.875,MiB
+peak memory of process,chonkie,english,4,28.7852,MiB
+peak memory of process,chonkie,english,5,28.9062,MiB
+peak memory of process,chonkie,english,6,28.9297,MiB
+peak memory of process,chonkie,english,7,28.9062,MiB
+peak memory of process,chonkie,english,8,28.875,MiB
+peak memory of process,chonkie,english,9,28.9297,MiB
+import time,bloodsplit,,0,0.466981,ms
+import time,bloodsplit,,1,0.55629,ms
+import time,bloodsplit,,2,0.536863,ms
+import time,bloodsplit,,3,0.472261,ms
+import time,bloodsplit,,4,0.497208,ms
+import time,bloodsplit,,5,0.46109,ms
+import time,bloodsplit,,6,0.463645,ms
+import time,bloodsplit,,7,0.477541,ms
+import time,bloodsplit,,8,0.47125,ms
+import time,bloodsplit,,9,0.509351,ms
+import time,langchain,,0,143.64,ms
+import time,langchain,,1,145.335,ms
+import time,langchain,,2,142.73,ms
+import time,langchain,,3,143.317,ms
+import time,langchain,,4,142.583,ms
+import time,langchain,,5,143.194,ms
+import time,langchain,,6,143.592,ms
+import time,langchain,,7,143.754,ms
+import time,langchain,,8,144.193,ms
+import time,langchain,,9,143.728,ms
+import time,fast-text-splitter,,0,1.43417,ms
+import time,fast-text-splitter,,1,1.50675,ms
+import time,fast-text-splitter,,2,1.42558,ms
+import time,fast-text-splitter,,3,1.45749,ms
+import time,fast-text-splitter,,4,1.48055,ms
+import time,fast-text-splitter,,5,1.50649,ms
+import time,fast-text-splitter,,6,1.52802,ms
+import time,fast-text-splitter,,7,1.45442,ms
+import time,fast-text-splitter,,8,1.41932,ms
+import time,fast-text-splitter,,9,1.44687,ms
+import time,chonkie,,0,0.711202,ms
+import time,chonkie,,1,0.696675,ms
+import time,chonkie,,2,0.729797,ms
+import time,chonkie,,3,0.684752,ms
+import time,chonkie,,4,0.723104,ms
+import time,chonkie,,5,0.765324,ms
+import time,chonkie,,6,0.73152,ms
+import time,chonkie,,7,0.729136,ms
+import time,chonkie,,8,0.73136,ms
+import time,chonkie,,9,0.743382,ms
+import time,semantic-text-splitter,,0,0.912101,ms
+import time,semantic-text-splitter,,1,0.921268,ms
+import time,semantic-text-splitter,,2,0.939272,ms
+import time,semantic-text-splitter,,3,0.908514,ms
+import time,semantic-text-splitter,,4,0.921218,ms
+import time,semantic-text-splitter,,5,1.03472,ms
+import time,semantic-text-splitter,,6,0.966453,ms
+import time,semantic-text-splitter,,7,0.898565,ms
+import time,semantic-text-splitter,,8,0.903835,ms
+import time,semantic-text-splitter,,9,1.03105,ms
+call: bare C call into the library,bloodsplit,,0,124.123,ns
+call: bare C call into the library,bloodsplit,,1,124.494,ns
+call: bare C call into the library,bloodsplit,,2,126.742,ns
+call: bare C call into the library,bloodsplit,,3,127.78,ns
+call: bare C call into the library,bloodsplit,,4,127.631,ns
+call: bare C call into the library,bloodsplit,,5,128.362,ns
+call: bare C call into the library,bloodsplit,,6,127.616,ns
+call: bare C call into the library,bloodsplit,,7,127.151,ns
+call: bare C call into the library,bloodsplit,,8,127.22,ns
+call: bare C call into the library,bloodsplit,,9,128.211,ns
+call: bare C call into the library,bloodsplit,,10,128.726,ns
+call: bare C call into the library,bloodsplit,,11,127.542,ns
+call: bare C call into the library,bloodsplit,,12,129.154,ns
+call: bare C call into the library,bloodsplit,,13,128.047,ns
+call: bare C call into the library,bloodsplit,,14,128.109,ns
+"call: split_text, 0 characters",bloodsplit,,0,3029.53,ns
+"call: split_text, 0 characters",bloodsplit,,1,3059.11,ns
+"call: split_text, 0 characters",bloodsplit,,2,3036.72,ns
+"call: split_text, 0 characters",bloodsplit,,3,3026.95,ns
+"call: split_text, 0 characters",bloodsplit,,4,3030.64,ns
+"call: split_text, 0 characters",bloodsplit,,5,3026.49,ns
+"call: split_text, 0 characters",bloodsplit,,6,3029.79,ns
+"call: split_text, 0 characters",bloodsplit,,7,3039.24,ns
+"call: split_text, 0 characters",bloodsplit,,8,3040.31,ns
+"call: split_text, 0 characters",bloodsplit,,9,3011.1,ns
+"call: split_text, 0 characters",bloodsplit,,10,3005.89,ns
+"call: split_text, 0 characters",bloodsplit,,11,3029.96,ns
+"call: split_text, 0 characters",bloodsplit,,12,3013.96,ns
+"call: split_text, 0 characters",bloodsplit,,13,3010.69,ns
+"call: split_text, 0 characters",bloodsplit,,14,3025.98,ns
+"call: split_text, 0 characters",langchain,,0,1744.69,ns
+"call: split_text, 0 characters",langchain,,1,1746.49,ns
+"call: split_text, 0 characters",langchain,,2,1773.21,ns
+"call: split_text, 0 characters",langchain,,3,1693.69,ns
+"call: split_text, 0 characters",langchain,,4,1708.99,ns
+"call: split_text, 0 characters",langchain,,5,1723.7,ns
+"call: split_text, 0 characters",langchain,,6,1709.45,ns
+"call: split_text, 0 characters",langchain,,7,1712.26,ns
+"call: split_text, 0 characters",langchain,,8,1731.06,ns
+"call: split_text, 0 characters",langchain,,9,1715.85,ns
+"call: split_text, 0 characters",langchain,,10,1704.06,ns
+"call: split_text, 0 characters",langchain,,11,1713.23,ns
+"call: split_text, 0 characters",langchain,,12,1713.4,ns
+"call: split_text, 0 characters",langchain,,13,1717.19,ns
+"call: split_text, 0 characters",langchain,,14,1717.6,ns
+"call: split_text, 0 characters",fast-text-splitter,,0,120.841,ns
+"call: split_text, 0 characters",fast-text-splitter,,1,120.836,ns
+"call: split_text, 0 characters",fast-text-splitter,,2,121.454,ns
+"call: split_text, 0 characters",fast-text-splitter,,3,122.466,ns
+"call: split_text, 0 characters",fast-text-splitter,,4,121.251,ns
+"call: split_text, 0 characters",fast-text-splitter,,5,120.954,ns
+"call: split_text, 0 characters",fast-text-splitter,,6,121.57,ns
+"call: split_text, 0 characters",fast-text-splitter,,7,122.402,ns
+"call: split_text, 0 characters",fast-text-splitter,,8,121.473,ns
+"call: split_text, 0 characters",fast-text-splitter,,9,121.711,ns
+"call: split_text, 0 characters",fast-text-splitter,,10,121.493,ns
+"call: split_text, 0 characters",fast-text-splitter,,11,122.914,ns
+"call: split_text, 0 characters",fast-text-splitter,,12,122.005,ns
+"call: split_text, 0 characters",fast-text-splitter,,13,122.214,ns
+"call: split_text, 0 characters",fast-text-splitter,,14,121.058,ns
+"call: split_text, 100 characters",bloodsplit,,0,3733.58,ns
+"call: split_text, 100 characters",bloodsplit,,1,3782.5,ns
+"call: split_text, 100 characters",bloodsplit,,2,3753.26,ns
+"call: split_text, 100 characters",bloodsplit,,3,3732.25,ns
+"call: split_text, 100 characters",bloodsplit,,4,3740.13,ns
+"call: split_text, 100 characters",bloodsplit,,5,3714.61,ns
+"call: split_text, 100 characters",bloodsplit,,6,3721.23,ns
+"call: split_text, 100 characters",bloodsplit,,7,3737.4,ns
+"call: split_text, 100 characters",bloodsplit,,8,3768.8,ns
+"call: split_text, 100 characters",bloodsplit,,9,3801.99,ns
+"call: split_text, 100 characters",bloodsplit,,10,3790.47,ns
+"call: split_text, 100 characters",bloodsplit,,11,3774.31,ns
+"call: split_text, 100 characters",bloodsplit,,12,3772.63,ns
+"call: split_text, 100 characters",bloodsplit,,13,3775.44,ns
+"call: split_text, 100 characters",bloodsplit,,14,3793.37,ns
+"call: split_text, 100 characters",langchain,,0,2561.09,ns
+"call: split_text, 100 characters",langchain,,1,2563.45,ns
+"call: split_text, 100 characters",langchain,,2,2561.04,ns
+"call: split_text, 100 characters",langchain,,3,2558.24,ns
+"call: split_text, 100 characters",langchain,,4,2557.8,ns
+"call: split_text, 100 characters",langchain,,5,2558.86,ns
+"call: split_text, 100 characters",langchain,,6,2554.56,ns
+"call: split_text, 100 characters",langchain,,7,2567,ns
+"call: split_text, 100 characters",langchain,,8,2571.18,ns
+"call: split_text, 100 characters",langchain,,9,2564.45,ns
+"call: split_text, 100 characters",langchain,,10,2556.16,ns
+"call: split_text, 100 characters",langchain,,11,2570.18,ns
+"call: split_text, 100 characters",langchain,,12,2577.34,ns
+"call: split_text, 100 characters",langchain,,13,2563.86,ns
+"call: split_text, 100 characters",langchain,,14,2548.73,ns
+"call: split_text, 100 characters",fast-text-splitter,,0,195.939,ns
+"call: split_text, 100 characters",fast-text-splitter,,1,194.341,ns
+"call: split_text, 100 characters",fast-text-splitter,,2,194.143,ns
+"call: split_text, 100 characters",fast-text-splitter,,3,195.894,ns
+"call: split_text, 100 characters",fast-text-splitter,,4,195.629,ns
+"call: split_text, 100 characters",fast-text-splitter,,5,197.009,ns
+"call: split_text, 100 characters",fast-text-splitter,,6,194.938,ns
+"call: split_text, 100 characters",fast-text-splitter,,7,195.51,ns
+"call: split_text, 100 characters",fast-text-splitter,,8,195.315,ns
+"call: split_text, 100 characters",fast-text-splitter,,9,196.073,ns
+"call: split_text, 100 characters",fast-text-splitter,,10,196.492,ns
+"call: split_text, 100 characters",fast-text-splitter,,11,196.192,ns
+"call: split_text, 100 characters",fast-text-splitter,,12,195.778,ns
+"call: split_text, 100 characters",fast-text-splitter,,13,196.076,ns
+"call: split_text, 100 characters",fast-text-splitter,,14,194.8,ns
+"call: split_text, 1000 characters",bloodsplit,,0,5173.24,ns
+"call: split_text, 1000 characters",bloodsplit,,1,5159.73,ns
+"call: split_text, 1000 characters",bloodsplit,,2,5172.18,ns
+"call: split_text, 1000 characters",bloodsplit,,3,5144.58,ns
+"call: split_text, 1000 characters",bloodsplit,,4,5175.67,ns
+"call: split_text, 1000 characters",bloodsplit,,5,5171.06,ns
+"call: split_text, 1000 characters",bloodsplit,,6,5204.57,ns
+"call: split_text, 1000 characters",bloodsplit,,7,5187.51,ns
+"call: split_text, 1000 characters",bloodsplit,,8,5166.7,ns
+"call: split_text, 1000 characters",bloodsplit,,9,5177.39,ns
+"call: split_text, 1000 characters",bloodsplit,,10,5150.03,ns
+"call: split_text, 1000 characters",bloodsplit,,11,5153.89,ns
+"call: split_text, 1000 characters",bloodsplit,,12,5167.26,ns
+"call: split_text, 1000 characters",bloodsplit,,13,5170.59,ns
+"call: split_text, 1000 characters",bloodsplit,,14,5179.29,ns
+"call: split_text, 1000 characters",langchain,,0,5504.37,ns
+"call: split_text, 1000 characters",langchain,,1,5536.47,ns
+"call: split_text, 1000 characters",langchain,,2,5512.44,ns
+"call: split_text, 1000 characters",langchain,,3,5544.23,ns
+"call: split_text, 1000 characters",langchain,,4,5522.37,ns
+"call: split_text, 1000 characters",langchain,,5,5472.73,ns
+"call: split_text, 1000 characters",langchain,,6,5487,ns
+"call: split_text, 1000 characters",langchain,,7,5472.57,ns
+"call: split_text, 1000 characters",langchain,,8,5556.26,ns
+"call: split_text, 1000 characters",langchain,,9,5460.36,ns
+"call: split_text, 1000 characters",langchain,,10,5443.42,ns
+"call: split_text, 1000 characters",langchain,,11,5453.2,ns
+"call: split_text, 1000 characters",langchain,,12,5484.03,ns
+"call: split_text, 1000 characters",langchain,,13,5460.37,ns
+"call: split_text, 1000 characters",langchain,,14,5473.66,ns
+"call: split_text, 1000 characters",fast-text-splitter,,0,634.821,ns
+"call: split_text, 1000 characters",fast-text-splitter,,1,634.776,ns
+"call: split_text, 1000 characters",fast-text-splitter,,2,635.715,ns
+"call: split_text, 1000 characters",fast-text-splitter,,3,632.245,ns
+"call: split_text, 1000 characters",fast-text-splitter,,4,635.127,ns
+"call: split_text, 1000 characters",fast-text-splitter,,5,636.24,ns
+"call: split_text, 1000 characters",fast-text-splitter,,6,632.364,ns
+"call: split_text, 1000 characters",fast-text-splitter,,7,629.068,ns
+"call: split_text, 1000 characters",fast-text-splitter,,8,629.545,ns
+"call: split_text, 1000 characters",fast-text-splitter,,9,629.111,ns
+"call: split_text, 1000 characters",fast-text-splitter,,10,634.336,ns
+"call: split_text, 1000 characters",fast-text-splitter,,11,633.982,ns
+"call: split_text, 1000 characters",fast-text-splitter,,12,634.084,ns
+"call: split_text, 1000 characters",fast-text-splitter,,13,633.234,ns
+"call: split_text, 1000 characters",fast-text-splitter,,14,635.371,ns
+"call: split_text, 10000 characters",bloodsplit,,0,17839,ns
+"call: split_text, 10000 characters",bloodsplit,,1,17825.2,ns
+"call: split_text, 10000 characters",bloodsplit,,2,17832.1,ns
+"call: split_text, 10000 characters",bloodsplit,,3,17865.7,ns
+"call: split_text, 10000 characters",bloodsplit,,4,17845,ns
+"call: split_text, 10000 characters",bloodsplit,,5,17826,ns
+"call: split_text, 10000 characters",bloodsplit,,6,17848.3,ns
+"call: split_text, 10000 characters",bloodsplit,,7,17805.1,ns
+"call: split_text, 10000 characters",bloodsplit,,8,17828.1,ns
+"call: split_text, 10000 characters",bloodsplit,,9,17882.2,ns
+"call: split_text, 10000 characters",bloodsplit,,10,17809.4,ns
+"call: split_text, 10000 characters",bloodsplit,,11,17827.3,ns
+"call: split_text, 10000 characters",bloodsplit,,12,17861.2,ns
+"call: split_text, 10000 characters",bloodsplit,,13,17823.1,ns
+"call: split_text, 10000 characters",bloodsplit,,14,17832.2,ns
+"call: split_text, 10000 characters",langchain,,0,42790.3,ns
+"call: split_text, 10000 characters",langchain,,1,42951.4,ns
+"call: split_text, 10000 characters",langchain,,2,42745.2,ns
+"call: split_text, 10000 characters",langchain,,3,42277.3,ns
+"call: split_text, 10000 characters",langchain,,4,42467.6,ns
+"call: split_text, 10000 characters",langchain,,5,42293.5,ns
+"call: split_text, 10000 characters",langchain,,6,42468.3,ns
+"call: split_text, 10000 characters",langchain,,7,42597.1,ns
+"call: split_text, 10000 characters",langchain,,8,42495,ns
+"call: split_text, 10000 characters",langchain,,9,42552,ns
+"call: split_text, 10000 characters",langchain,,10,42419.1,ns
+"call: split_text, 10000 characters",langchain,,11,42747.8,ns
+"call: split_text, 10000 characters",langchain,,12,42655.6,ns
+"call: split_text, 10000 characters",langchain,,13,42491.8,ns
+"call: split_text, 10000 characters",langchain,,14,42485.1,ns
+"call: split_text, 10000 characters",fast-text-splitter,,0,4732.65,ns
+"call: split_text, 10000 characters",fast-text-splitter,,1,4722.14,ns
+"call: split_text, 10000 characters",fast-text-splitter,,2,4699.33,ns
+"call: split_text, 10000 characters",fast-text-splitter,,3,4706.44,ns
+"call: split_text, 10000 characters",fast-text-splitter,,4,4707.89,ns
+"call: split_text, 10000 characters",fast-text-splitter,,5,4701.61,ns
+"call: split_text, 10000 characters",fast-text-splitter,,6,4711.74,ns
+"call: split_text, 10000 characters",fast-text-splitter,,7,4691.1,ns
+"call: split_text, 10000 characters",fast-text-splitter,,8,4701.03,ns
+"call: split_text, 10000 characters",fast-text-splitter,,9,4712.13,ns
+"call: split_text, 10000 characters",fast-text-splitter,,10,4693.88,ns
+"call: split_text, 10000 characters",fast-text-splitter,,11,4716.56,ns
+"call: split_text, 10000 characters",fast-text-splitter,,12,4739.55,ns
+"call: split_text, 10000 characters",fast-text-splitter,,13,4718.21,ns
+"call: split_text, 10000 characters",fast-text-splitter,,14,4709.32,ns

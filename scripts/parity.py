@@ -1,8 +1,10 @@
 """Runs every case in the answer key through the Blood splitter.
 
     python scripts/parity.py    # exit status 1 if any case differs
+    python scripts/parity.py fast_text_splitter:RecursiveSplitter    # another library's class
 """
 import hashlib
+import importlib
 import json
 import sys
 from collections import Counter
@@ -20,6 +22,10 @@ def run(case):
 
 
 def main():
+    global RecursiveCharacterTextSplitter
+    if sys.argv[1:]:
+        module, _, name = sys.argv[1].partition(":")
+        RecursiveCharacterTextSplitter = getattr(importlib.import_module(module), name)
     data = (ROOT / "tests" / "data" / "cases.jsonl").read_bytes()
     meta = json.loads((ROOT / "tests" / "data" / "cases.meta.json").read_text())
     if hashlib.sha256(data).hexdigest() != meta["sha256"]:

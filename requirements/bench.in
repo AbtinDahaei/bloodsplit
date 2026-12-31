@@ -1,3 +1,4 @@
 langchain-text-splitters==1.2.0
 chonkie==2.0.0
 semantic-text-splitter==0.33.6
+fast-text-splitter==0.3.2

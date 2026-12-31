@@ -22,19 +22,21 @@
 ---
 
 `bloodsplit` is LangChain's `RecursiveCharacterTextSplitter` rewritten in
-[Blood](https://github.com/anomalyco/blood) and called from Python.
+[Blood](https://github.com/anomalyco/blood) and called from Python: a careful port to a very new
+language, with evidence you can check for every claim.
 
-| 🩸 Same output | ⚡ Faster on real documents | 🔁 Drop-in |
+| 🩸 Same output | ⚡ Faster on real documents | 🔁 One import |
 |---|---|---|
-| Identical chunks to LangChain on all 6,077 test cases | 1.6 to 8.6 times the speed on four texts of about 1 MB | Same constructor and `split_text`; no Python dependencies |
+| Identical chunks to LangChain on all 6,077 test cases, and on new random inputs in CI | 2.5 to 8.6 times LangChain's speed on four texts of about 1 MB | Same constructor and `split_text`; no Python dependencies |
 
-**Pick bloodsplit if you want LangChain's exact chunks, only faster.** If speed matters most and
-any sensible chunks will do, [chonkie](https://github.com/chonkie-inc/chonkie) was quicker in our
-benchmark on three of the four texts and level on source code.
+**Pick bloodsplit if you want LangChain's exact chunks, only faster.** It is not the fastest way
+to get them: [fast-text-splitter](https://github.com/aarav-agarwal331/fast-text-splitter), written
+in C++, gave the same chunks and was 1.6 to 3.5 times faster than bloodsplit on three of our four
+texts (level on source code). It also covers more of LangChain's API and more platforms.
 
 > [!IMPORTANT]
-> It is **slower** than LangChain on very short texts and uses **more** memory while splitting.
-> See [the benchmarks](#-benchmarks).
+> bloodsplit is **slower** than LangChain on very short texts and adds **more** memory while
+> splitting. See [the benchmarks](#-benchmarks).
 
 ## 🩸 Quickstart
 
@@ -111,6 +113,13 @@ The last line is `all           6077 / 6077`. To run the Blood unit and property
 (cd blood && blood test)
 ```
 
+To compare with LangChain on new random inputs (807,700 of them gave no difference when last run
+with `--seed 1 --seeds 100`):
+
+```bash
+build/check-venv/bin/python scripts/fuzz.py
+```
+
 The cases are in `tests/data/cases.jsonl`, generated from the real LangChain class with a fixed
 seed. To confirm that LangChain still produces that file byte for byte:
 
@@ -124,32 +133,35 @@ build/check-venv/bin/python scripts/make_cases.py --check
 
 Median of 15 runs after 3 warm-up runs, `chunk_size=1000`, `chunk_overlap=200`, in MB/s:
 
-| Text | bloodsplit | LangChain | chonkie * | semantic-text-splitter * |
-|---|---|---|---|---|
-| English prose (711 kB) | 518 | 219 | 1,241 | 355 |
-| Markdown (1.2 MB) | 364 | 224 | 1,027 | 342 |
-| Source code (1.2 MB) | 846 | 214 | 855 | 308 |
-| Persian (1.0 MB) | 202 | 24 | 1,868 | 193 |
+| Text | bloodsplit | fast-text-splitter | LangChain | chonkie * | semantic-text-splitter * |
+|---|---|---|---|---|---|
+| English prose (711 kB) | 635 | 1,289 | 233 | 1,297 | 362 |
+| Markdown (1.2 MB) | 573 | 945 | 227 | 1,153 | 354 |
+| Source code (1.2 MB) | 1,188 | 1,158 | 209 | 865 | 324 |
+| Persian (1.0 MB) | 220 | 771 | 25 | 2,002 | 203 |
 
-\* **Only LangChain is a like-for-like comparison.** chonkie and semantic-text-splitter produce
-different chunks. chonkie's recursive chunker also has no overlap, so it does less work.
+bloodsplit, fast-text-splitter and LangChain returned identical chunks on all four texts, so they
+compare like for like. \* chonkie and semantic-text-splitter **produce different chunks**, and
+chonkie's recursive chunker has no overlap, so it does less work.
 
-| Other measurements | bloodsplit | LangChain |
-|---|---|---|
-| Import time | 1.3 ms | 455 ms |
-| Peak memory of the whole process | 26–37 MiB | 56–63 MiB |
-| Peak memory added by one split | 5–13 MiB | 2–5 MiB |
-| `split_text` on 0 characters | 3.5 µs | 1.8 µs |
-| `split_text` on 100 characters | 4.1 µs | 2.6 µs |
-| `split_text` on 1,000 characters | 5.6 µs | 5.6 µs |
-| `split_text` on 10,000 characters | 20 µs | 44 µs |
+| Other measurements | bloodsplit | fast-text-splitter | LangChain |
+|---|---|---|---|
+| Import time | 0.47 ms | 1.5 ms | 144 ms |
+| Peak memory of the whole process | 28–34 MiB | 28–33 MiB | 56–63 MiB |
+| Peak memory added by one split | 3.3–6.2 MiB | 1.3–2.5 MiB | 2.7–6.1 MiB |
+| `split_text` on 0 characters | 3.0 µs | 0.12 µs | 1.7 µs |
+| `split_text` on 100 characters | 3.8 µs | 0.20 µs | 2.6 µs |
+| `split_text` on 1,000 characters | 5.2 µs | 0.63 µs | 5.5 µs |
+| `split_text` on 10,000 characters | 18 µs | 4.7 µs | 43 µs |
 
-A bare call from Python into the library costs about 0.14 µs.
+fast-text-splitter here is version 0.3.2's own `RecursiveSplitter`, which needs no LangChain. A
+bare call from Python into the bloodsplit library costs about 0.13 µs.
 
 These were measured on one laptop (AMD Ryzen 9 5900HX, `powersave` governor, Linux 7.0, Python
-3.14.4) with LangChain 1.2.0, chonkie 2.0.0 and semantic-text-splitter 0.33.6. Separate full
-runs have differed by 15%, so do not read much into small gaps. Every sample is in
-[`raw.csv`](bench/results/raw.csv), with the spread in [`summary.csv`](bench/results/summary.csv).
+3.14.4) with LangChain 1.2.0, chonkie 2.0.0 and semantic-text-splitter 0.33.6, with no network
+access. Separate full runs have differed by 15%, so do not read much into small gaps. Every
+sample is in [`raw.csv`](bench/results/raw.csv), with the spread in
+[`summary.csv`](bench/results/summary.csv).
 
 ### Rerun it
 
@@ -159,7 +171,7 @@ On an idle machine, in a few minutes:
 sh scripts/bench.sh
 ```
 
-It downloads four texts from pinned commits, checks their SHA-256, and overwrites
+It installs the other libraries from PyPI at pinned hashes, downloads four texts from pinned commits, checks their SHA-256, and overwrites
 `bench/results/`. Your numbers will differ with your hardware.
 
 ## ⚠️ Limitations
@@ -181,7 +193,7 @@ It downloads four texts from pinned commits, checks their SHA-256, and overwrite
 | `blood/splitter.blood` | The splitter |
 | `blood/export.blood` | The C function that Python calls |
 | `python/bloodsplit/` | The Python class, which calls it with `ctypes` |
-| `tests/`, `scripts/parity.py` | Python tests and parity |
+| `tests/`, `scripts/parity.py`, `scripts/fuzz.py` | Python tests, parity and random inputs |
 | `bench/` | The benchmark |
 
 ## 🙏 Credit and licence

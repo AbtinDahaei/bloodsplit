@@ -27,6 +27,8 @@ jobs:
         run: cd blood && blood check && blood test && blood lint
       - name: Wheel, Python tests and parity
         run: sh scripts/check.sh
+      - name: New random inputs give what LangChain gives
+        run: build/check-venv/bin/python scripts/fuzz.py --seeds 10
       - name: The answer key is what LangChain produces
         run: build/check-venv/bin/python scripts/make_cases.py --check
       - name: The wheel needs no newer glibc than its name says
