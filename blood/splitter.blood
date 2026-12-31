@@ -35,11 +35,10 @@ pub struct Span {
     chars: u64
 }
 
-/// The result: every chunk back to back, where each one ends, and its length in code points.
+/// The result: every chunk back to back, and where each one ends.
 pub struct Chunks {
     data: std.bytes.Bytes
     ends: Vec<u64>
-    lengths: Vec<u32>
 }
 
 pub fn split_text(text: str, separators: [str], options: Options) -> Vec<str> fails { BadOptions } {
@@ -62,7 +61,7 @@ pub fn split_text(text: str, separators: [str], options: Options) -> Vec<str> fa
 pub fn split_chunks(text: str, separators: [str], options: Options) -> Chunks fails { BadOptions } {
     if options.chunk_size == 0 { fail BadOptions.ZeroChunkSize }
     if options.chunk_overlap > options.chunk_size { fail BadOptions.OverlapTooLarge }
-    let chunks = Chunks { data: std.bytes.Bytes.with_capacity(text.len()), ends: [], lengths: [] }
+    let chunks = Chunks { data: std.bytes.Bytes.with_capacity(text.len() + text.len() / 2), ends: [] }
     let bytes: [u8] = text
     if separators.is_empty() {
         let defaults: Vec<str> = ["\n\n", "\n", " ", ""]
@@ -224,7 +223,6 @@ fn push_chunk(chunk: [u8], mut chunks: Chunks) {
     if chunk.is_empty() { return }
     chunks.data.push_bytes(chunk)
     chunks.ends.push(chunks.data.len())
-    chunks.lengths.push(count_chars(chunk).to_u32())
 }
 
 /// The byte width of the code point at `at` if `str.isspace()` is true for it, else 0.

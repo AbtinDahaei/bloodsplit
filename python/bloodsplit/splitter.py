@@ -69,7 +69,7 @@ class RecursiveCharacterTextSplitter:
     def split_text(self, text: str) -> list[str]:
         data = text.encode()  # a lone surrogate raises UnicodeEncodeError, a ValueError
         lengths = (ctypes.c_uint64 * len(self._lengths))(*self._lengths)
-        capacity = 2 * len(data) + 64
+        capacity = len(data) + len(data) // 2 + 1024
         while True:
             out = ctypes.create_string_buffer(capacity)
             need = _split(data, len(data), self._separators, len(self._separators),
@@ -81,7 +81,7 @@ class RecursiveCharacterTextSplitter:
             if need in (_NOT_UTF8, _BAD_OPTIONS):
                 raise RuntimeError(f"Blood refused input that Python accepted ({need})")
             if need <= capacity:
-                return _decode(ctypes.string_at(out, need))
+                return _decode(memoryview(out).cast("B"))
             capacity = need
 
 
@@ -91,15 +91,15 @@ def _size(name: str, value: int) -> int:
     return min(int(value), _HUGE)
 
 
-def _decode(buf: bytes) -> list[str]:
+def _decode(buf: memoryview) -> list[str]:
     (count,) = struct.unpack_from("<I", buf, 0)
-    lengths = struct.unpack_from(f"<{count}I", buf, 4)
-    # Decode once, then cut at the code point lengths that Blood counted.
-    text = buf[4 + 4 * count:].decode()
-    ends = accumulate(lengths, initial=0)
+    sizes = struct.unpack_from(f"<{count}I", buf, 4)
+    # Decode chunk by chunk, straight from the buffer. Decoding all of them at once would be
+    # one large temporary string, at up to four bytes a character.
+    ends = accumulate(sizes, initial=4 + 4 * count)
     start = next(ends)
     chunks = []
     for end in ends:
-        chunks.append(text[start:end])
+        chunks.append(str(buf[start:end], "utf-8"))
         start = end
     return chunks

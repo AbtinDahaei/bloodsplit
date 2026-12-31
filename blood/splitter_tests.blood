@@ -30,7 +30,7 @@ priv fn merged(pieces: [str], joiner: str, options: Options) -> Vec<str> {
         text.push(pieces[i])
         spans.push(Span { start: start, end: text.len(), chars: std.text.char_count(pieces[i]) })
     }
-    let chunks = Chunks { data: std.bytes.Bytes.new(), ends: [], lengths: [] }
+    let chunks = Chunks { data: std.bytes.Bytes.new(), ends: [] }
     let bytes: [u8] = text
     let separator: [u8] = joiner
     merge_splits(bytes, spans, separator, options, mut chunks)

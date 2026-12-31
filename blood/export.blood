@@ -5,17 +5,19 @@ namespace bloodsplit
 const NOT_UTF8: u64 = 18_446_744_073_709_551_615
 const BAD_OPTIONS: u64 = 18_446_744_073_709_551_614
 
-/// Writes `count, lengths, data`: a u32 count, a u32 length in code points for each chunk,
+/// Writes `count, sizes, data`: a u32 count, a u32 size in bytes for each chunk,
 /// then the chunks back to back as UTF-8. Integers are little-endian. Returns the size needed.
 /// Nothing is written when `out` is too small.
 pub fn encode(chunks: Chunks, mut out: [u8]) -> u64 {
     let data = chunks.data.view_of()
-    let header = 4 + 4 * chunks.lengths.len()
+    let header = 4 + 4 * chunks.ends.len()
     let need = header + data.len()
     if need > out.len() { return need }
-    std.bytes.store_u32_le_slice(mut out, 0, chunks.lengths.len().to_u32())
-    for i in 0..chunks.lengths.len() {
-        std.bytes.store_u32_le_slice(mut out, 4 + 4 * i, chunks.lengths[i])
+    std.bytes.store_u32_le_slice(mut out, 0, chunks.ends.len().to_u32())
+    let start: u64 = 0
+    for i in 0..chunks.ends.len() {
+        std.bytes.store_u32_le_slice(mut out, 4 + 4 * i, (chunks.ends[i] - start).to_u32())
+        start = chunks.ends[i]
     }
     for i in 0..data.len() { out[header + i] = data[i] }
     need
