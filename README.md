@@ -28,6 +28,10 @@
 |---|---|---|
 | Identical chunks to LangChain on all 6,077 test cases | 1.6 to 8.6 times the speed on four texts of about 1 MB | Same constructor and `split_text`; no Python dependencies |
 
+**Pick bloodsplit if you want LangChain's exact chunks, only faster.** If speed matters most and
+any sensible chunks will do, [chonkie](https://github.com/chonkie-inc/chonkie) was quicker in our
+benchmark on three of the four texts and level on source code.
+
 > [!IMPORTANT]
 > It is **slower** than LangChain on very short texts and uses **more** memory while splitting.
 > See [the benchmarks](#-benchmarks).
