@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 550" width="720" role="img" aria-label="Splitting throughput in MB/s for four libraries on four texts">
+<style>
+ text { font: 13px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #52514e }
+ .title { font-size: 15px; font-weight: 600; fill: #0b0b0b }
+ .group { font-weight: 600; fill: #0b0b0b }
+ .surface { fill: #fcfcfb }
+ .ours { fill: #2a78d6 }
+ .other { fill: #a3a29d }
+ .spread { stroke: #0b0b0b; stroke-width: 1.5 }
+ @media (prefers-color-scheme: dark) {
+  text { fill: #c3c2b7 }
+  .title, .group { fill: #ffffff }
+  .surface { fill: #1a1a19 }
+  .ours { fill: #3987e5 }
+  .other { fill: #6f6e69 }
+  .spread { stroke: #ffffff }
+ }
+</style>
+<rect class="surface" width="100%" height="100%" rx="8"/>
+<text class="title" x="12" y="28">Throughput in MB/s (higher is better, median of 15 runs)</text>
+<text class="group" x="12" y="56">English prose</text>
+<text x="182" y="75" text-anchor="end">bloodsplit</text>
+<path class="ours" d="M190 64H313.4q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="315.4" x2="316.8" y1="71.0" y2="71.0"/>
+<text x="322.8" y="75">518</text>
+<text x="182" y="97" text-anchor="end">LangChain</text>
+<path class="other" d="M190 86H240.5q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="242.3" x2="244.1" y1="93.0" y2="93.0"/>
+<text x="250.1" y="97">219</text>
+<text x="182" y="119" text-anchor="end">chonkie *</text>
+<path class="other" d="M190 108H490.2q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="490.5" x2="495.1" y1="115.0" y2="115.0"/>
+<text x="501.1" y="119">1,241</text>
+<text x="182" y="141" text-anchor="end">semantic-text-splitter *</text>
+<path class="other" d="M190 130H273.7q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="276.5" x2="276.7" y1="137.0" y2="137.0"/>
+<text x="282.7" y="141">355</text>
+<text class="group" x="12" y="176">Markdown</text>
+<text x="182" y="195" text-anchor="end">bloodsplit</text>
+<path class="ours" d="M190 184H276.0q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="276.9" x2="279.5" y1="191.0" y2="191.0"/>
+<text x="285.5" y="195">364</text>
+<text x="182" y="217" text-anchor="end">LangChain</text>
+<path class="other" d="M190 206H241.7q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="243.5" x2="245.2" y1="213.0" y2="213.0"/>
+<text x="251.2" y="217">224</text>
+<text x="182" y="239" text-anchor="end">chonkie *</text>
+<path class="other" d="M190 228H437.9q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="429.7" x2="454.6" y1="235.0" y2="235.0"/>
+<text x="460.6" y="239">1,027</text>
+<text x="182" y="261" text-anchor="end">semantic-text-splitter *</text>
+<path class="other" d="M190 250H270.6q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="272.1" x2="274.1" y1="257.0" y2="257.0"/>
+<text x="280.1" y="261">342</text>
+<text class="group" x="12" y="296">Source code</text>
+<text x="182" y="315" text-anchor="end">bloodsplit</text>
+<path class="ours" d="M190 304H393.6q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="372.7" x2="403.9" y1="311.0" y2="311.0"/>
+<text x="409.9" y="315">846</text>
+<text x="182" y="337" text-anchor="end">LangChain</text>
+<path class="other" d="M190 326H239.4q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="241.9" x2="243.0" y1="333.0" y2="333.0"/>
+<text x="249.0" y="337">214</text>
+<text x="182" y="359" text-anchor="end">chonkie *</text>
+<path class="other" d="M190 348H395.8q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="395.4" x2="399.7" y1="355.0" y2="355.0"/>
+<text x="405.7" y="359">855</text>
+<text x="182" y="381" text-anchor="end">semantic-text-splitter *</text>
+<path class="other" d="M190 370H262.2q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="265.1" x2="265.9" y1="377.0" y2="377.0"/>
+<text x="271.9" y="381">308</text>
+<text class="group" x="12" y="416">Persian</text>
+<text x="182" y="435" text-anchor="end">bloodsplit</text>
+<path class="ours" d="M190 424H236.4q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="238.1" x2="239.7" y1="431.0" y2="431.0"/>
+<text x="245.7" y="435">202</text>
+<text x="182" y="457" text-anchor="end">LangChain</text>
+<path class="other" d="M190 446H192.8q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="195.7" x2="195.8" y1="453.0" y2="453.0"/>
+<text x="201.8" y="457">24</text>
+<text x="182" y="479" text-anchor="end">chonkie *</text>
+<path class="other" d="M190 468H643.3q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="633.1" x2="650.0" y1="475.0" y2="475.0"/>
+<text x="656.0" y="479">1,868</text>
+<text x="182" y="501" text-anchor="end">semantic-text-splitter *</text>
+<path class="other" d="M190 490H234.2q3 0 3 3v8q0 3 -3 3H190z"/>
+<line class="spread" x1="237.1" x2="237.3" y1="497.0" y2="497.0"/>
+<text x="243.3" y="501">193</text>
+<text x="12" y="536">* produces different chunks, so not like for like. The black line spans the middle half of the runs.</text>
+</svg>

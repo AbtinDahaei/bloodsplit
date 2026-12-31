@@ -12,3 +12,4 @@ uv pip sync -q --require-hashes --python "$venv/bin/python" requirements/bench.t
 uv pip install -q --python "$venv/bin/python" --no-deps dist/*.whl
 "$venv/bin/python" bench/corpora.py
 "$venv/bin/python" bench/run.py
+"$venv/bin/python" bench/chart.py
